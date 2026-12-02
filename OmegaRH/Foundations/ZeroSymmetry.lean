@@ -383,8 +383,8 @@ theorem centeredAnalyticOrderAt_conjugation_finite
   let Gline : ℂ → ℂ := G ∘ criticalLinePoint
   let H : ℂ → ℂ := Fline ∘ neg
   have hFline : AnalyticAt ℂ Fline (neg (star z)) := by
-    have hq : AnalyticAt ℂ criticalLinePoint (neg (star z)) := by
-      fun_prop
+    have hq : AnalyticAt ℂ criticalLinePoint (neg (star z)) :=
+      criticalLinePoint_analytic (neg (star z))
     simpa [Fline, neg] using hF.comp hq
   have hneg : AnalyticAt ℂ neg (star z) := by
     fun_prop
