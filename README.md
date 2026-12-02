@@ -1,1 +1,34 @@
-# K
+# Ω-RH — 普遍零点剛性予想
+
+> 零点はすべて一本の直線上にあり、関数等式と積構造が強制する関係を除けば、互いに最大限 generic である。
+
+このリポジトリは Ω-RH の**定義・研究体制・形式化計画・文献証拠台帳**を集約する正本です。未解決予想を証明済みと主張しません。
+
+## 文書
+
+- [Ω-RH 厳密仕様（日本語）](docs/OMEGA_RH_SPEC_JA.md)
+- [Ω-RH specification (English)](docs/OMEGA_RH_SPEC.md)
+- [Star 済みリポジトリ・プラグイン分担表](docs/RESEARCH_AND_TOOL_ROLES.md)
+- [Lean/Rocq 形式化・ProofAudit ロードマップ](docs/FORMALIZATION_ROADMAP.md)
+- [文献・証拠区分レジストリ](docs/REFERENCES.md)
+
+## 階層
+
+\[
+\Omega_0=(R),\quad
+\Omega_1=\Omega_0\land(L),\quad
+\Omega_2=\Omega_1\land(T),\quad
+\Omega_3=\Omega_2\land(I),\quad
+\Omega_4=\Omega_3\land(S)=\Omega\text{-RH}.
+\]
+
+難易度を下げるための柱の削除は行いません。定義上の符号・極・局所因子・量化範囲だけを厳密化します。
+
+## 状態
+
+- 定義文書と研究分担表を作成済み。
+- 形式化ロードマップを作成済み。
+- Lean package、Mathlib pin、CI、形式証明は未着手。
+- Ω-RH のいずれの柱も本リポジトリで証明済みではありません。
+
+作業は feat/omega-rh-spec-v1 ブランチ上で進めています。レビュー後に main へ取り込む前提のドラフトです。
