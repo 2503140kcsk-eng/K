@@ -91,7 +91,8 @@
 - [x] 公開 Star 済みリポジトリと接続プラグインの担当表を作成。
 - [x] Lean 4.36.0 / Mathlib v4.36.0（commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`）を固定し、Mathlib の推移依存を含む `lake-manifest.json` を追加。
 - [x] D2 の中心指標指数の打消し・一意性、正実数上の中心指標の自明化、および複素変数の垂直シフト逆変換を Lean で形式化。
-- [ ] D5 の零点集合対称性を、完備関数の関数等式・共役関係を入力とする抽象補題として形式化。
+- [x] D5 の零点集合対称性を抽象関数等式・共役関係から導出し、一般の非零解析因子に対する消滅次数保存を形式化。
+- [x] D4 の導手・root number 因子を指数表示した場合の非零性、零点反射、消滅次数保存を形式化。
 - [ ] GL1 の完備 L 関数を具体化。
 - [ ] 明示仮定付き P2/P3 を形式化。
 - [ ] I/S1/S2/S3 の theorem blueprint を作成。
@@ -99,4 +100,4 @@
 - [x] 4補題に `#print axioms` を実行する監査ターゲットを追加。依存公理は `[propext, Classical.choice, Quot.sound]` のみ。
 - [x] Mathlib manifest 追加後の GitHub Actions CI を実行し、Lean build・明示的ライブラリ build・sorry/admit 監査・axiom report の全工程成功を確認。
 
-**現在 Lean で形式証明したのは D2 の指数代数・正実数上の指標自明化・形式的なシフト逆変換である。CI は Lean build、unfinished-proof scan、axiom report を含め全工程成功した。ただし保型表現、完備 L 関数、零点定理、R/L/T/I/S のいずれも未形式化・未証明。**
+**現在 Lean で形式証明したのは D2 の指数代数・正実数上の指標自明化・形式的なシフト逆変換、および抽象的な D4/D5 関数等式からの零点反射・共役対称性・消滅次数保存である。D4 の conductor/root-number 因子も指数表示の抽象関数として特殊化した。CI は Lean build、unfinished-proof scan、axiom report を含め全工程成功した。ただし実際の保型表現・保型 L 関数への接続、零点帯の非消滅、R/L/T/I/S のいずれも未形式化・未証明。**
