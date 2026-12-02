@@ -49,7 +49,7 @@ L(s,\pi\otimes|\det|^{it})=L(s+it,\pi)
 \boxed{\Lambda(s,\pi^0)=\Lambda(s+it_\pi,\pi)},\qquad
 \boxed{\Lambda(s,\pi)=\Lambda(s-it_\pi,\pi^0)}.
 \]
-元の定義にあった後者の \(+it_\pi\) は符号が逆であり、この版では修正した。零点縦座標は \(\pi\) から \(\pi^0\) へ移すと \(\gamma\mapsto\gamma-t_\pi\) となり、零点の実部は変化しない。
+この二つの式は元の定義の符号規約と一致する。実際、最初の式に (s\mapsto s-it_\pi) を代入すると二つ目の式を得る。
 
 ### D3. 局所因子と完備化
 
@@ -255,16 +255,18 @@ K(x,y)=\frac{\sin\pi(x-y)}{\pi(x-y)}
 \]
 各成分は自身の \(\rho_{\pi_i}(\Theta)\) で規格化する。独立な高さを別々に取ることは認めない。有限高さの mixed correlation が存在しないとは主張せず、正規化された cross-connected contribution が極限で消えることを要求する。
 
-**(S3) Katz–Sarnak / SST 族密度。** \(\mathfrak F=\{\mathcal F_X,w_\pi\}\) を、解析的導手が成長し、Sarnak–Shin–Templier の意味で安定した対称性型 \(G(\mathfrak F)\) を持つ admissible natural family とする。族データには定義域、weight、導手カットオフ、局所型および対称性型を含める。\(W_X=\sum_{\pi\in\mathcal F_X}w_\pi\) として、任意の偶 Schwartz 関数 \(\phi\)（\(\widehat\phi\) は任意のコンパクト集合に台を持ち、普遍的な小台制限は置かない）について
+**(S3) Katz–Sarnak / SST 族密度。** admissible family datum \(\mathfrak F\) は、固定次数 \(n\)、\(\mathcal A_n^0\) の部分族 \(\mathcal F\)、解析的導手 \(C(\pi)=\mathfrak c(\pi,0)\)、有限カットオフ \(\mathcal F_X=\{\pi\in\mathcal F:C(\pi)\le X\}\)、非負重み \(w_\pi\)、および安定した古典的対称性型 \(G(\mathfrak F)\) からなる。admissible 条件は \(\#\mathcal F_X<\infty\)、\(W_X=\sum_{\pi\in\mathcal F_X}w_\pi\to\infty\)、family が指定する自然な局所 equidistribution・局所制約・root-number/parity subfamily の条件を含む。次数が変わる族は固定次数部分族に分解する。Sarnak–Shin–Templier は自然族と対称性型を扱う作業枠組みを与えるが、全ての族に対する本予想の成立を証明したものではない。
+
+任意の偶 Schwartz 関数 \(\phi\)（\(\widehat\phi\) は任意のコンパクト集合に台を持ち、普遍的な小台制限は置かない）について
 \[
 \boxed{
 \lim_{X\to\infty}
 \frac1{W_X}\sum_{\pi\in\mathcal F_X}w_\pi D(\pi,\phi)
 =
-\int_{\mathbb R}\phi(x)W_{G(\mathfrak F)}(x)\,dx.
+\langle W_{G(\mathfrak F)},\phi\rangle.
 }
 \]
-\(W_G\) は該当するコンパクト古典群の scaling-limit one-level density を表し、中心零点の parity mass も含む。なお SST の admissible natural family の厳密な対象クラスは、族カタログを別途定義した上で量化する。対象クラスを明記しないまま「全ての自然族」と曖昧に書かない。
+\(W_G\) は該当するコンパクト古典群の scaling-limit one-level density を表す分布であり、中心零点の parity mass も含める。右辺は分布と test function の pairing と解釈する。
 
 ## 3. 階層
 
