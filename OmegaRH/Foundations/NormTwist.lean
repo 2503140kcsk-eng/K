@@ -16,7 +16,7 @@ def centralExponent (n : ℕ) (τ t : ℝ) : ℝ :=
   τ + (n : ℝ) * t
 
 /-- The unique real norm-twist parameter that cancels the central exponent. -/
-def normalizingTwist (n : ℕ) (τ : ℝ) : ℝ :=
+noncomputable def normalizingTwist (n : ℕ) (τ : ℝ) : ℝ :=
   -τ / (n : ℝ)
 
 /-- The chosen twist cancels the positive-real central-character exponent. -/
