@@ -310,4 +310,104 @@ theorem analyticOrderAt_conjugation_finite
     _ = analyticOrderAt F (star z) := horderF.symm
 
 
+
+/-- Complex conjugation of a critical-line point corresponds to z ↦ -star z. -/
+theorem criticalLinePoint_star (z : ℂ) :
+    star (criticalLinePoint z) = criticalLinePoint (-star z) := by
+  simp [criticalLinePoint]
+
+/-- The critical-line coordinate is an analytic local parameter with
+nonzero derivative, so it preserves analytic vanishing order. -/
+theorem analyticOrderAt_criticalLinePoint (F : ℂ → ℂ) (z : ℂ) :
+    analyticOrderAt (F ∘ criticalLinePoint) z =
+      analyticOrderAt F (criticalLinePoint z) := by
+  apply analyticOrderAt_comp_of_deriv_ne_zero
+  · fun_prop
+  · have hderiv : deriv criticalLinePoint z = Complex.I := by
+      simp [criticalLinePoint]
+    rw [hderiv]
+    norm_num
+
+/-- The functional-equation multiplicity reflection stated directly in the
+unfolded D5 zero-ordinate coordinate z ↦ 1/2 + i z. -/
+theorem centeredAnalyticOrderAt_functional_eq
+    (F G A : ℂ → ℂ) (z : ℂ)
+    (hA : AnalyticAt ℂ A (criticalLinePoint z))
+    (hG : AnalyticAt ℂ G (criticalLinePoint (-z)))
+    (hA0 : A (criticalLinePoint z) ≠ 0)
+    (hFE : ∀ s, F s = A s * G (1 - s)) :
+    analyticOrderAt (F ∘ criticalLinePoint) z =
+      analyticOrderAt (G ∘ criticalLinePoint) (-z) := by
+  have hG' : AnalyticAt ℂ G (1 - criticalLinePoint z) := by
+    rw [criticalLinePoint_neg]
+    exact hG
+  calc
+    analyticOrderAt (F ∘ criticalLinePoint) z =
+        analyticOrderAt F (criticalLinePoint z) :=
+      analyticOrderAt_criticalLinePoint F z
+    _ = analyticOrderAt G (1 - criticalLinePoint z) :=
+      analyticOrderAt_functional_eq F G A (criticalLinePoint z)
+        hA hG' hA0 hFE
+    _ = analyticOrderAt (G ∘ criticalLinePoint) (-z) :=
+      (analyticOrderAt_criticalLinePoint G (-z)).symm
+
+/-- The conjugation multiplicity law in D5's zero-ordinate coordinate.
+It states equality of multiplicities at z for the dual function and at
+-star z for the original function. -/
+theorem centeredAnalyticOrderAt_conjugation_finite
+    (F G : ℂ → ℂ) (z : ℂ)
+    (hF : AnalyticAt ℂ F (criticalLinePoint (-star z)))
+    (hG : AnalyticAt ℂ G (criticalLinePoint z))
+    (hGfinite : analyticOrderAt G (criticalLinePoint z) ≠ ⊤)
+    (hConj : ∀ s, G s = star (F (star s))) :
+    analyticOrderAt (G ∘ criticalLinePoint) z =
+      analyticOrderAt (F ∘ criticalLinePoint) (-star z) := by
+  let neg : ℂ → ℂ := fun w => -w
+  let Fline : ℂ → ℂ := F ∘ criticalLinePoint
+  let Gline : ℂ → ℂ := G ∘ criticalLinePoint
+  let H : ℂ → ℂ := Fline ∘ neg
+  have hFline : AnalyticAt ℂ Fline (neg (star z)) := by
+    have hq : AnalyticAt ℂ criticalLinePoint (neg (star z)) := by
+      fun_prop
+    simpa [Fline, neg] using hF.comp hq
+  have hneg : AnalyticAt ℂ neg (star z) := by
+    fun_prop
+  have hH : AnalyticAt ℂ H (star z) := by
+    exact hFline.comp hneg
+  have hGline : AnalyticAt ℂ Gline z := by
+    have hq : AnalyticAt ℂ criticalLinePoint z := by
+      fun_prop
+    exact hG.comp hq
+  have hGlineFinite : analyticOrderAt Gline z ≠ ⊤ := by
+    change analyticOrderAt (G ∘ criticalLinePoint) z ≠ ⊤
+    rw [analyticOrderAt_criticalLinePoint]
+    exact hGfinite
+  have hConjLine : ∀ w, Gline w = star (H (star w)) := by
+    intro w
+    change G (criticalLinePoint w) =
+      star (F (criticalLinePoint (-star w)))
+    calc
+      G (criticalLinePoint w) =
+          star (F (star (criticalLinePoint w))) := hConj _
+      _ = star (F (criticalLinePoint (-star w))) := by
+        rw [criticalLinePoint_star]
+  have hOrderConj :
+      analyticOrderAt Gline z = analyticOrderAt H (star z) :=
+    analyticOrderAt_conjugation_finite H Gline z
+      hH hGline hGlineFinite hConjLine
+  have hNegDeriv : deriv neg (star z) ≠ 0 := by
+    have hderiv : deriv neg (star z) = -1 := by
+      simp [neg]
+    rw [hderiv]
+    norm_num
+  have hOrderNeg :
+      analyticOrderAt H (star z) =
+        analyticOrderAt Fline (neg (star z)) :=
+    analyticOrderAt_comp_of_deriv_ne_zero hneg hNegDeriv
+  calc
+    analyticOrderAt (G ∘ criticalLinePoint) z =
+        analyticOrderAt H (star z) := hOrderConj
+    _ = analyticOrderAt (F ∘ criticalLinePoint) (-star z) := by
+      simpa [Fline, H, neg] using hOrderNeg
+
 end OmegaRH
