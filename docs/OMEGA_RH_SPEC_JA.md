@@ -192,14 +192,13 @@ Z^+(\pi),&\pi\simeq\widetilde\pi.
 =\sum_{\gamma\in Z(\pi)}
 \delta_{\rho_\pi(\Theta)(\gamma-U_\Theta)}
 \]
-を定義する。これは \(R\) の下で \(\mathbb R\) 上の局所有限点測度となる。また
+を定義する。これは \(R\) の下で \(\mathbb R\) 上の局所有限点測度となる。族の低い零点統計に用いる共通スケールを \(X>1\) とし、
 \[
-D(\pi,\phi)=
+D_X(\pi,\phi):=
 \sum_{\gamma\in Z(\pi)}
-\phi\!\left(\frac{\gamma\log\mathfrak c(\pi,0)}{2\pi}\right)
+\phi\!\left(\frac{\gamma\log X}{2\pi}\right)
 \]
-とする。\(\phi\) は偶 Schwartz 関数で Fourier 変換はコンパクト台を持つ。
-
+と定義する。S3 では解析的導手が \(X\le C(\pi)<2X\) の dyadic shell に属する表現だけを平均するため、全要素が共通の \(\log X\) で正規化される。これにより導手1の例外で \(\log C(\pi)=0\) となる問題を避ける。
 ## 2. Ω-RH の五本柱
 
 ### (R) リーマン性
@@ -255,13 +254,17 @@ K(x,y)=\frac{\sin\pi(x-y)}{\pi(x-y)}
 \]
 各成分は自身の \(\rho_{\pi_i}(\Theta)\) で規格化する。独立な高さを別々に取ることは認めない。有限高さの mixed correlation が存在しないとは主張せず、正規化された cross-connected contribution が極限で消えることを要求する。
 
-**(S3) Katz–Sarnak / SST 族密度。** admissible family datum \(\mathfrak F\) は、固定次数 \(n\)、\(\mathcal A_n^0\) の部分族 \(\mathcal F\)、解析的導手 \(C(\pi)=\mathfrak c(\pi,0)\)、有限カットオフ \(\mathcal F_X=\{\pi\in\mathcal F:C(\pi)\le X\}\)、非負重み \(w_\pi\)、および安定した古典的対称性型 \(G(\mathfrak F)\) からなる。admissible 条件は \(\#\mathcal F_X<\infty\)、\(W_X=\sum_{\pi\in\mathcal F_X}w_\pi\to\infty\)、family が指定する自然な局所 equidistribution・局所制約・root-number/parity subfamily の条件を含む。次数が変わる族は固定次数部分族に分解する。Sarnak–Shin–Templier は自然族と対称性型を扱う作業枠組みを与えるが、全ての族に対する本予想の成立を証明したものではない。
+**(S3) Katz–Sarnak / SST 族密度。** admissible family datum \(\mathfrak F\) は、固定次数 \(n\)、\(\mathcal A_n^0\) の部分族 \(\mathcal F\)、解析的導手 \(C(\pi)=\mathfrak c(\pi,0)\)、dyadic shell
+\[
+\mathcal F_X=\{\pi\in\mathcal F:X\le C(\pi)<2X\}\qquad(X\to\infty),
+\]
+非負重み \(w_\pi\)、安定した古典的対称性型 \(G(\mathfrak F)\) からなる。admissible 条件は \(\#\mathcal F_X<\infty\)、\(W_X=\sum_{\pi\in\mathcal F_X}w_\pi\to\infty\)、family が指定する自然な局所 equidistribution・局所制約・root-number/parity subfamily の条件を含む。次数が変わる族は固定次数部分族に分解する。Sarnak–Shin–Templier は自然族と対称性型を扱う作業枠組みを与えるが、全ての族に対する本予想の成立を証明したものではない。
 
 任意の偶 Schwartz 関数 \(\phi\)（\(\widehat\phi\) は任意のコンパクト集合に台を持ち、普遍的な小台制限は置かない）について
 \[
 \boxed{
 \lim_{X\to\infty}
-\frac1{W_X}\sum_{\pi\in\mathcal F_X}w_\pi D(\pi,\phi)
+\frac1{W_X}\sum_{\pi\in\mathcal F_X}w_\pi D_X(\pi,\phi)
 =
 \langle W_{G(\mathfrak F)},\phi\rangle.
 }
