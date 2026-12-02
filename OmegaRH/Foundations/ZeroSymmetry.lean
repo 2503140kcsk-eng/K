@@ -88,7 +88,10 @@ theorem zero_ordinate_conjugation_invariant
       F (criticalLinePoint (star z)) = 0 := by
   have h1 := zero_at_iff_neg_zero F G ε hε hFE z
   have h2 := zero_at_iff_neg_star_zero F G hConj (star z)
-  simpa using h1.trans h2.symm
+  calc
+    F (criticalLinePoint z) = 0 ↔ G (criticalLinePoint (-z)) = 0 := h1
+    _ ↔ F (criticalLinePoint (star z)) = 0 := by
+      simpa only [star_star] using h2.symm
 
 /-- The set of original zero ordinates is invariant under complex conjugation. -/
 theorem centeredZeroSet_conjugation_invariant
