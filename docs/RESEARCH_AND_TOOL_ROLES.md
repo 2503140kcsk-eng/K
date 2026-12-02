@@ -41,6 +41,7 @@
 | [sagemath/sage](https://github.com/sagemath/sage) | GAP/FLINT/SymPy 等を束ねる実験環境。Artin 表現、有限群、保型形式の小規模例、零点数値実験を再現可能な notebook にする。 | 実験結果を予想の証明や反例と誤認しない。 |
 | [gap-system/gap](https://github.com/gap-system/gap) | 有限群、既約指標、置換表現、共役類、Artin 表現の有限群側を計算。P2 の有限 Galois 群 toy model に使う。 | 任意の数体に対する強 Artin 予想を計算で証明できるわけではない。 |
 | [Macaulay2/M2](https://github.com/Macaulay2/M2) | 可換環論・代数幾何・加群の有限計算。表現環や代数的関係式が具体化した場合に補助する。 | L 関数の零点位置や GUE 統計の証明には直接使わない。 |
+| [cvc5/cvc5](https://github.com/cvc5/cvc5) | SMT solver for finite algebraic, integer and rational constraints and counterexample search; not a proof engine for RH or analytic limits. |
 | [Singular/Singular](https://github.com/Singular/Singular) | 多項式イデアル、Gröbner 基底、消去計算。有限次元表現・局所パラメータの代数的制約が得られた場合の検算。 | 有限代数計算を無限素点・解析接続の証明へ拡張しない。 |
 | [MeniRosenfeld/TransfiniteOrdinalCalculator](https://github.com/MeniRosenfeld/TransfiniteOrdinalCalculator) | 原則対象外。順序数演算の仕様比較に限る。 | Ω-RH の零点統計・保型理論との数学的接続を主張しない。 |
 | [graphillion/graphillion](https://github.com/graphillion/graphillion) | グラフ集合の高速列挙。S2/S3 の有限 toy model や独立性検定器のテストデータ作成。 | 有限グラフの統計を sine-kernel 極限の証明に代用しない。 |
