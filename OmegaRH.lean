@@ -1,3 +1,3 @@
 module
-import OmegaRH.Foundations.NormTwist
-import OmegaRH.Foundations.ZeroSymmetry
+public import OmegaRH.Foundations.NormTwist
+public import OmegaRH.Foundations.ZeroSymmetry
