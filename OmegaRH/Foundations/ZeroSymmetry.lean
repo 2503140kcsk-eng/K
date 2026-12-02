@@ -1,5 +1,7 @@
 module
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 namespace OmegaRH
 
@@ -22,18 +24,28 @@ theorem criticalLinePoint_neg_star (z : ℂ) :
     star (criticalLinePoint (-star z)) = criticalLinePoint z := by
   simp [criticalLinePoint]
 
-/-- A nonzero functional-equation factor preserves zero occurrence under z ↦ -z. -/
-theorem zero_at_iff_neg_zero
-    (F G : ℂ → ℂ) (ε : ℂ) (hε : ε ≠ 0)
-    (hFE : ∀ s, F s = ε * G (1 - s)) (z : ℂ) :
+/-- A nonvanishing functional-equation factor preserves zeros under z ↦ -z. -/
+theorem zero_at_iff_neg_zero_of_factor
+    (F G A : ℂ → ℂ)
+    (hA : ∀ s, A s ≠ 0)
+    (hFE : ∀ s, F s = A s * G (1 - s)) (z : ℂ) :
     F (criticalLinePoint z) = 0 ↔
       G (criticalLinePoint (-z)) = 0 := by
   rw [hFE (criticalLinePoint z), criticalLinePoint_neg]
   constructor
   · intro hz
-    exact (mul_eq_zero.mp hz).resolve_left hε
+    exact (mul_eq_zero.mp hz).resolve_left (hA _)
   · intro hz
     simp [hz]
+
+/-- The constant-factor version of the functional-equation zero equivalence. -/
+theorem zero_at_iff_neg_zero
+    (F G : ℂ → ℂ) (ε : ℂ) (hε : ε ≠ 0)
+    (hFE : ∀ s, F s = ε * G (1 - s)) (z : ℂ) :
+    F (criticalLinePoint z) = 0 ↔
+      G (criticalLinePoint (-z)) = 0 := by
+  exact zero_at_iff_neg_zero_of_factor F G (fun _ => ε)
+    (fun _ => hε) hFE z
 
 /-- Conjugation compatibility of a unitary pair induces z ↦ -star z on zeros. -/
 theorem zero_at_iff_neg_star_zero
@@ -50,9 +62,10 @@ theorem zero_at_iff_neg_star_zero
     simpa using hz'
 
 /-- The functional equation identifies the dual zero set with the reflection -Z(F). -/
-theorem centeredZeroSet_functional
-    (F G : ℂ → ℂ) (ε : ℂ) (hε : ε ≠ 0)
-    (hFE : ∀ s, F s = ε * G (1 - s)) :
+theorem centeredZeroSet_functional_of_factor
+    (F G A : ℂ → ℂ)
+    (hA : ∀ s, A s ≠ 0)
+    (hFE : ∀ s, F s = A s * G (1 - s)) :
     centeredZeroSet G = (fun z : ℂ => -z) '' centeredZeroSet F := by
   ext z
   change G (criticalLinePoint z) = 0 ↔
@@ -60,9 +73,18 @@ theorem centeredZeroSet_functional
   constructor
   · intro hz
     refine ⟨-z, ?_, by simp⟩
-    exact (zero_at_iff_neg_zero F G ε hε hFE (-z)).2 (by simpa using hz)
+    exact (zero_at_iff_neg_zero_of_factor F G A hA hFE (-z)).2
+      (by simpa using hz)
   · rintro ⟨w, hw, rfl⟩
-    exact (zero_at_iff_neg_zero F G ε hε hFE w).1 hw
+    exact (zero_at_iff_neg_zero_of_factor F G A hA hFE w).1 hw
+
+/-- The constant-factor version of the dual zero-set reflection. -/
+theorem centeredZeroSet_functional
+    (F G : ℂ → ℂ) (ε : ℂ) (hε : ε ≠ 0)
+    (hFE : ∀ s, F s = ε * G (1 - s)) :
+    centeredZeroSet G = (fun z : ℂ => -z) '' centeredZeroSet F := by
+  exact centeredZeroSet_functional_of_factor F G (fun _ => ε)
+    (fun _ => hε) hFE
 
 /-- Conjugation compatibility identifies the dual zero set with -star(Z(F)). -/
 theorem centeredZeroSet_conjugate_dual
@@ -75,34 +97,48 @@ theorem centeredZeroSet_conjugate_dual
   constructor
   · intro hz
     refine ⟨-star z, ?_, by simp⟩
-    exact (zero_at_iff_neg_star_zero F G hConj (-star z)).2 (by simpa using hz)
+    exact (zero_at_iff_neg_star_zero F G hConj (-star z)).2
+      (by simpa using hz)
   · rintro ⟨w, hw, rfl⟩
     exact (zero_at_iff_neg_star_zero F G hConj w).1 hw
 
-/-- Together, the two identities imply conjugation symmetry of the original zero set. -/
-theorem zero_ordinate_conjugation_invariant
-    (F G : ℂ → ℂ) (ε : ℂ) (hε : ε ≠ 0)
-    (hFE : ∀ s, F s = ε * G (1 - s))
+/-- The functional equation and conjugation law imply conjugation symmetry of the
+original zero ordinates, for an arbitrary nonvanishing analytic normalization factor. -/
+theorem zero_ordinate_conjugation_invariant_of_factor
+    (F G A : ℂ → ℂ)
+    (hA : ∀ s, A s ≠ 0)
+    (hFE : ∀ s, F s = A s * G (1 - s))
     (hConj : ∀ s, G s = star (F (star s))) (z : ℂ) :
     F (criticalLinePoint z) = 0 ↔
       F (criticalLinePoint (star z)) = 0 := by
-  have h1 := zero_at_iff_neg_zero F G ε hε hFE z
+  have h1 := zero_at_iff_neg_zero_of_factor F G A hA hFE z
   have h2 := zero_at_iff_neg_star_zero F G hConj (star z)
   calc
     F (criticalLinePoint z) = 0 ↔ G (criticalLinePoint (-z)) = 0 := h1
     _ ↔ F (criticalLinePoint (star z)) = 0 := by
       simpa only [star_star] using h2.symm
 
-/-- The set of original zero ordinates is invariant under complex conjugation. -/
-theorem centeredZeroSet_conjugation_invariant
+/-- The constant-factor version of conjugation symmetry of zero ordinates. -/
+theorem zero_ordinate_conjugation_invariant
     (F G : ℂ → ℂ) (ε : ℂ) (hε : ε ≠ 0)
     (hFE : ∀ s, F s = ε * G (1 - s))
+    (hConj : ∀ s, G s = star (F (star s))) (z : ℂ) :
+    F (criticalLinePoint z) = 0 ↔
+      F (criticalLinePoint (star z)) = 0 := by
+  exact zero_ordinate_conjugation_invariant_of_factor F G (fun _ => ε)
+    (fun _ => hε) hFE hConj z
+
+/-- The set of original zero ordinates is invariant under complex conjugation. -/
+theorem centeredZeroSet_conjugation_invariant_of_factor
+    (F G A : ℂ → ℂ)
+    (hA : ∀ s, A s ≠ 0)
+    (hFE : ∀ s, F s = A s * G (1 - s))
     (hConj : ∀ s, G s = star (F (star s))) :
     centeredZeroSet F = (star : ℂ → ℂ) '' centeredZeroSet F := by
   have hInv : ∀ z, F (criticalLinePoint z) = 0 ↔
       F (criticalLinePoint (star z)) = 0 := by
     intro z
-    exact zero_ordinate_conjugation_invariant F G ε hε hFE hConj z
+    exact zero_ordinate_conjugation_invariant_of_factor F G A hA hFE hConj z
   ext z
   change F (criticalLinePoint z) = 0 ↔
     ∃ w, F (criticalLinePoint w) = 0 ∧ star w = z
@@ -112,5 +148,43 @@ theorem centeredZeroSet_conjugation_invariant
     exact (hInv z).mp hz
   · rintro ⟨w, hw, rfl⟩
     exact (hInv w).mp hw
+
+/-- The constant-factor version of set-level conjugation symmetry. -/
+theorem centeredZeroSet_conjugation_invariant
+    (F G : ℂ → ℂ) (ε : ℂ) (hε : ε ≠ 0)
+    (hFE : ∀ s, F s = ε * G (1 - s))
+    (hConj : ∀ s, G s = star (F (star s))) :
+    centeredZeroSet F = (star : ℂ → ℂ) '' centeredZeroSet F := by
+  exact centeredZeroSet_conjugation_invariant_of_factor F G (fun _ => ε)
+    (fun _ => hε) hFE hConj
+
+/-- Analytic vanishing order is preserved by a functional equation
+F(s) = A(s) G(1-s) whenever A is analytic and nonzero at s. -/
+theorem analyticOrderAt_functional_eq
+    (F G A : ℂ → ℂ) (s : ℂ)
+    (hA : AnalyticAt ℂ A s)
+    (hG : AnalyticAt ℂ G (1 - s))
+    (hA0 : A s ≠ 0)
+    (hFE : ∀ z, F z = A z * G (1 - z)) :
+    analyticOrderAt F s = analyticOrderAt G (1 - s) := by
+  let r : ℂ → ℂ := fun z => 1 - z
+  have hr : AnalyticAt ℂ r s := by
+    fun_prop
+  have hcomp : AnalyticAt ℂ (G ∘ r) s := hG.comp hr
+  have hderiv : deriv r s ≠ 0 := by
+    dsimp [r]
+    simpa using (show (-1 : ℂ) ≠ 0 by norm_num)
+  have hF : F = A * (G ∘ r) := by
+    funext z
+    exact hFE z
+  have hAorder : analyticOrderAt A s = 0 :=
+    (hA.analyticOrderAt_eq_zero).2 hA0
+  calc
+    analyticOrderAt F s = analyticOrderAt (A * (G ∘ r)) s := by rw [hF]
+    _ = analyticOrderAt A s + analyticOrderAt (G ∘ r) s :=
+      analyticOrderAt_mul hA hcomp
+    _ = analyticOrderAt G (1 - s) := by
+      rw [hAorder, zero_add]
+      exact analyticOrderAt_comp_of_deriv_ne_zero hr hderiv
 
 end OmegaRH
