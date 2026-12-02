@@ -58,7 +58,7 @@
   `z ∈ centeredZeroSet F ↔ star z ∈ centeredZeroSet F` under both hypotheses.
 
 - [x] Add set-level theorems and verify the set-image directions with explicit witnesses.
-- [ ] Run `lake build OmegaRH`.
+- [x] Run `lake build OmegaRH`.
 
 ### Task 3: Functional-equation multiplicity preservation
 
@@ -83,6 +83,6 @@
 - Modify: `README.md`
 
 - [x] Add `#print axioms` for the new zero-symmetry and multiplicity lemmas.
-- [ ] Verify no `sorry` or `admit` tokens remain in any Lean source on the latest commit.
-- [ ] Run the full GitHub Actions workflow and verify every step is successful.
+- [x] Verify no `sorry` or `admit` tokens remain in any Lean source on the latest code commit; the CI source audit passed.
+- [ ] Run the full GitHub Actions workflow including the expanded z-coordinate axiom audit and verify every step is successful.
 - [x] Record precisely which D5 parts are proved and the remaining instantiation gap.
