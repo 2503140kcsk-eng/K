@@ -51,18 +51,26 @@ These are especially relevant to the S2/I boundary. They motivate a careful dist
 
 1. **Yangbo Ye**, *Probing automorphic induction through zero correlations and secondary arithmetic terms*, arXiv:2611.02058v1, submitted 2026-11-01: https://arxiv.org/abs/2611.02058
    - Studies raw mixed zero correlations with a prescribed cuspidal L-function as a probe.
-   - Under a factorization assumption, a mixed statistic detects occurrence and multiplicity of the probe constituent.
-   - It is a preprint and does not prove or refute Ω-RH S2.
-2. **Functoriality probes over number fields by mixed zero correlations**, arXiv:2611.02071v1, posted 2026-10-24: https://arxiv.org/abs/2611.02071
-   - Develops mixed Euler-factor and zero-correlation methods for detecting base-change constituents, conjugacy and relations among Satake parameters.
-   - It is a preprint. Its mixed lower-order terms must be distinguished from the normalized limiting cross-connected terms in S2.
-3. **Liu–Ye**, *Superposition of zeros of distinct L-functions*, Forum Mathematicum 14 (2002), 419–455, DOI: https://doi.org/10.1515/form.2002.020
+   - Under a factorization assumption, a mixed pair statistic detects whether a prescribed cuspidal probe occurs as a constituent of an isobaric product and recovers its multiplicity; further mixed arithmetic terms are computed in a strict support range.
+   - This does not directly refute S2 for distinct individual cuspidal representations, because the probe detects constituents of a product. It does show that an S2 statement extended to arbitrary isobaric products would need to account for forced overlap.
+   - It is a preprint and does not prove the full S2 joint point-process limit.
+2. **Yangbo Ye**, *Functoriality probes over number fields by mixed zero correlations*, arXiv:2611.02071v1, submitted 2026-11-01: https://arxiv.org/abs/2611.02071
+   - In a strict small Fourier box, the paper proves higher connected centered-statistic expansions for fixed rank at orders beginning \\(\\lambda^{-r}\\), with further inverse-logarithmic terms. Raw/distinct-index correlations need additional pair prime-number theorems.
+   - The small-box condition displayed in the paper is \\(c\\sum_j\\sigma_j<1\\). The authors do not claim a general enlargement of the joint support region.
+   - It is a preprint and does not prove the full S2 joint point-process limit.
+3. **Jianya Liu–Yangbo Ye**, *Superposition of zeros of distinct L-functions*, Forum Mathematicum 14 (2002), 419–455, DOI: https://doi.org/10.1515/form.2002.020. The abstract states that distinct primitive automorphic L-functions over Q are uncorrelated for certain restricted-support test functions when the relevant degree parameter is 1, or under the Selberg orthogonality conjecture for the higher-degree case; for products, the same tests give a superposition of GUE models for the factors and lower-rank pieces. This is important prior evidence for a restricted-support version of S2, not full joint sine-process convergence.
 4. **Liu–Ye**, *Correlation of zeros of automorphic L-functions*, Science in China Series A 51 (2008), DOI: https://doi.org/10.1007/s11425-008-0085-0
 5. **Liu–Ye**, *Functoriality of automorphic L-functions through their zeros*, Science in China Series A 52 (2009), DOI: https://doi.org/10.1007/s11425-008-0088-x
 
 A 2026 preprint refers to a submitted corrigendum to the 2002 superposition paper. Before relying on a specific lemma from that article in a publication, inspect the corrigendum and exact theorem statement.
 
-## 8. Scope rules for the Ω-RH evidence ledger
+## 8. Family definitions and low-lying zero scope
+
+**Sarnak–Shin–Templier**, *Families of L-functions and their symmetry*, arXiv:1401.5507 (2014; published as a 2016 proceedings chapter): https://arxiv.org/abs/1401.5507. This work gives a working framework for natural automorphic families and conjectural symmetry type; it is not a theorem asserting the Ω-RH S3 density for every family. **Shin–Templier**, *Sato–Tate theorem for families and low-lying zeros of automorphic L-functions*, Invent. Math. 203 (2016), DOI above, proves results for specified families and test-function ranges.
+
+For Ω-RH, an S3 family datum consists of a fixed degree n, a subset of \\(\\mathcal A_n^0\\), analytic-conductor ordering \\(C(\\pi)=\\mathfrak c(\\pi,0)\\), finite cutoffs \\(\\mathcal F_X=\\{\\pi:C(\\pi)\\le X\\}\\), nonnegative weights \\(w_\\pi\\), and a stable classical symmetry type G. Admissibility further requires \\(\\#\\mathcal F_X<\\infty\\), \\(W_X=\\sum_{\\pi\\in\\mathcal F_X}w_\\pi\\to\\infty\\), and the natural local-equidistribution conditions specified by the family (including any local restrictions and root-number/parity subfamilies). Families with varying degree are decomposed into fixed-degree subfamilies. The catalogue of admissible data must state its local conditions and symmetry type; the phrase “all natural families” is not a substitute for those data.
+
+## 9. Scope rules for the Ω-RH evidence ledger
 
 - A peer-reviewed theorem in a restricted scope is PROVED only in that scope.
 - A preprint claim is PREPRINT until its status and proof are independently assessed.
