@@ -6,7 +6,7 @@
 
 ## 正式仕様・研究文書
 
-- [Ω-RH 厳密仕様 v1.0.1（日本語・改訂版）](docs/OMEGA_RH_SPEC_JA.md)
+- [Ω-RH 厳密仕様 v1.0.2（日本語・改訂版）](docs/OMEGA_RH_SPEC_JA.md)
 - [Ω-RH 厳密仕様（初期草案）](docs/OMEGA_RH_SPEC.md)
 - [Star 済みリポジトリ・プラグイン分担表（日本語）](docs/RESEARCH_AND_TOOL_ROLES_JA.md)
 - [詳細版分担表（日本語）](docs/RESEARCH_AND_TOOL_ROLES.md)
@@ -30,8 +30,8 @@
 
 - Ω-RH の定義・研究分担・文献台帳・形式化ロードマップを作成済み。
 - Lean 4.36.0 / Mathlib v4.36.0 と依存 manifest を pin 済み。
-- D2 の中心指標指数の打消し・一意性、および垂直シフトの逆変換を Lean で形式化。
-- GitHub Actions に Lean build、unfinished-proof scan、`#print axioms` を追加。初回 CI は manifest 不在で停止したため、manifest 追加後の再実行を検証中。
+- D2 の指数打消し・一意性、正実数上の中心指標の自明化、垂直シフトの逆変換を Lean で形式化。
+- GitHub Actions に Lean build、unfinished-proof scan、`#print axioms` を追加。最新版の GitHub Actions CI で Lean build、明示 build、unfinished-proof scan、axiom report が成功。
 - Ω-RH の R/L/T/I/S はいずれも証明済みではありません。
 
 作業は feat/omega-rh-spec-v1 ブランチ上で進めています。現在はレビュー用のドラフトであり、main には未統合です。
