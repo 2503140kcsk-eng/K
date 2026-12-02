@@ -94,13 +94,13 @@ Required gates for formal proof additions:
 - [x] Formalize D5 abstract zero-set symmetry from the functional equation and conjugation law, including multiplicity preservation for a general nonvanishing analytic factor.
 - [x] Prove conjugation-side finite multiplicity preservation from the iterated-derivative conjugation identity, with analyticity and finite-order hypotheses explicit.
 - [x] Prove that the D5 coordinate map `s(z)=1/2+i z` preserves analytic vanishing order, then state functional-equation multiplicity reflection `z ↦ -z` and conjugation/duality reflection `z ↦ -star z` directly in ordinate coordinates.
-- [x] Add the six ordinate-coordinate lemmas to `AxiomAudit.lean`; the latest commit's CI axiom audit is running.
+- [x] Add the six ordinate-coordinate lemmas to `AxiomAudit.lean`; CI run `46916288332` passed every stage. The new declarations report only `[propext, Classical.choice, Quot.sound]`.
 - [x] Specialize the reflection and multiplicity lemmas to the conductor/root-number factor written with the complex exponential.
 - [ ] Instantiate the completed GL1 L-functions.
 - [ ] Formalize P2 and P3 with explicit hypotheses.
 - [ ] Create statement blueprints for I, S1, S2 and S3.
 - [x] Add Lean CI and source audit for `sorry` / `admit`.
 - [x] Add an axiom-report target using `#print axioms` for the D2/D5 foundation, zero-set, and multiplicity lemmas; audited statements report only `[propext, Classical.choice, Quot.sound]`.
-- [x] Run GitHub Actions after adding the manifest; Lean build, explicit library build, sorry/admit scan, and axiom report all succeeded.
+- [x] Run GitHub Actions after adding the manifest and after adding the D5 ordinate-coordinate theorems; Lean build, explicit library build, sorry/admit scan, and axiom report all succeeded.
 
 **Status disclaimer:** The Lean sources prove D2's normalization algebra and abstract D4/D5 zero reflection, conjugation symmetry, and analytic multiplicity transport, including direct theorems in the D5 ordinate coordinate `s(z)=1/2+i z`. The conjugation theorem assumes analyticity and finite order at the relevant paired points; the functional-equation theorem assumes a nonvanishing analytic factor. The conductor/root-number factor is represented by a complex exponential and shown nonzero/analytic. These are conditional foundations: actual automorphic representations and completed automorphic L-functions are not instantiated, the hypotheses are not proved for the full automorphic universe, the full zero strip is not established, and all pillars R/L/T/I/S remain unproved.
