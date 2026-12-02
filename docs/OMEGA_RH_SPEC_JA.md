@@ -216,10 +216,10 @@ D(\pi,\phi)=
   \mathcal S^{\mathrm{prim}}
   =
   \{F(s)=L(s+i\theta,\pi):
-  \pi\in\mathcal A^0,\ T,\ \theta\in\mathbb R,\ F\in\mathcal S\}.
+  \pi\in\mathcal A^0,\ \theta\in\mathbb R,\ F\in\mathcal S\}.
   }
   \]
-  右辺にはシフト後の Dirichlet 級数が実際に標準 Selberg 類に属するものだけを含める。これは極の位置を含む Selberg 公理との整合条件である。特に正規化された自明 GL1 表現の \(\zeta(s+i\theta)\) は \(\theta=0\) の場合に限り標準 Selberg 類に属する。非定数の虚数シフトを無条件に含めない。この適格条件の下で、原始 Selberg 元が cuspidal automorphic 標準 L 関数の虚数平行移動で尽くされることを要求し、逆包含も含む。
+  L3 は Ω1 の段階で T を先取りしない。右辺にはシフト後の Dirichlet 級数が実際に標準 Selberg 類に属するものだけを含める。これは極の位置を含む Selberg 公理との整合条件である。特に正規化された自明 GL1 表現の \(\zeta(s+i\theta)\) は \(\theta=0\) の場合に限り標準 Selberg 類に属する。非定数の虚数シフトを無条件に含めない。この適格条件の下で、原始 Selberg 元が cuspidal automorphic 標準 L 関数の虚数平行移動で尽くされることを要求し、逆包含も含む。
 
 ### (T) 一般化 Ramanujan
 全 \(\pi\in\mathcal A\)、全有限素点 \(v\) で \(\pi_v\) は tempered。さらに \(v=\infty\) にも temperedness を要求する。有限非分岐素点では全 Satake パラメータの絶対値が \(1\)。
