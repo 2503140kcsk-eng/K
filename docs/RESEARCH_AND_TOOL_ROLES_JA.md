@@ -35,6 +35,7 @@
 | [gap-system/gap](https://github.com/gap-system/gap) | 有限群、既約指標、置換表現、共役類、有限 Artin 表現。P2 の有限例の検証。 |
 | [Macaulay2/M2](https://github.com/Macaulay2/M2) | 可換環論・代数幾何・加群の有限計算。表現環や代数的関係式に限定。 |
 | [Singular/Singular](https://github.com/Singular/Singular) | イデアル、Gröbner 基底、消去計算。局所パラメータの有限代数的制約の検算。 |
+| [cvc5/cvc5](https://github.com/cvc5/cvc5) | SMT 制約ソルバー。有限代数・整数・有理数の制約や反例候補を探索する。RH や解析的極限定理の証明には使わない。 |
 | [graphillion/graphillion](https://github.com/graphillion/graphillion) | グラフ集合の高速列挙。有限 toy model と実験用入力生成に限定。 |
 | [emil79/flagmatic](https://github.com/emil79/flagmatic) | flag algebra と SDP による有限組合せ不等式探索。棄却した Weil-Gram 行列案を復活させる根拠にはしない。 |
 
