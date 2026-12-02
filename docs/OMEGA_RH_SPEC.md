@@ -111,6 +111,8 @@ Z(\widetilde\pi)=-\overline{Z(\pi)}
 \]
 これは全 cuspidal standard \(L\)-function に対する大リーマン予想であり、\(\mathrm{GL}_1\) の自明指標を取れば通常の RH を含む。
 
+**Formalization status (Lean 4.36.0 / Mathlib v4.36.0, 2026-12-02):** The abstract functional-equation reflection preserves analytic vanishing order under a nonvanishing analytic factor. The conjugation law \(G(s)=\overline{F(\overline{s})}\) also preserves finite vanishing order, assuming analyticity at the paired points and finite order on the G-side. These are conditional theorems for abstract functions. Instantiating them for every automorphic L-function, proving the full zero strip, and proving R remain open.
+
 ### D6. Selberg 類
 
 \(\mathcal S\) は標準 Selberg 類の正規化版とする。すなわち \(F(s)=\sum_{m\geq1}a(m)m^{-s}\)、\(a(1)=1\)、\(\Re s>1\) で絶対収束し、次を満たす。
