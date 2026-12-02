@@ -242,15 +242,18 @@ K(x,y)=\frac{\sin\pi(x-y)}{\pi(x-y)}
 \]
 各成分はそれぞれ自身の \(\rho_{\pi_i}(\Theta)\) で規格化する。独立な高さを別々に取って独立性を人為的に作ることは認めない。有限高さで mixed correlation が存在しないとは主張せず、全ての正規化された cross-connected contribution が極限で消えることを要求する。
 
-**(S3) Katz–Sarnak / SST 族密度。** \(\mathfrak F=\{\mathcal F_X,w_\pi\}\) を、解析的導手が成長し、Sarnak–Shin–Templier の意味で安定した対称性型 \(G(\mathfrak F)\) を持つ admissible natural family とする。各族データには定義域、weight、導手カットオフ、局所型および対称性型の指定を含める。\(W_X=\sum_{\pi\in\mathcal F_X}w_\pi\) として、任意の偶 Schwartz \(\phi\)（\(\widehat\phi\) は任意のコンパクト集合に台を持ってよく、普遍的な小台制限は置かない）について
+**(S3) Katz–Sarnak / SST family density.** An admissible family datum \(\mathfrak F\) consists of a fixed degree \(n\), a subfamily \(\mathcal F\subseteq\mathcal A_n^0\), analytic conductor \(C(\pi)=\mathfrak c(\pi,0)\), finite cutoffs \(\mathcal F_X=\{\pi\in\mathcal F:C(\pi)\le X\}\), nonnegative weights \(w_\pi\), and a stable classical symmetry type \(G(\mathfrak F)\). Admissibility requires \(\#\mathcal F_X<\infty\), \(W_X=\sum_{\pi\in\mathcal F_X}w_\pi\to\infty\), together with the natural local-equidistribution, local-condition and root-number/parity-subfamily conditions specified by the family. Varying-degree collections are decomposed into fixed-degree subfamilies. Sarnak–Shin–Templier provide a working framework for natural families and symmetry type; they do not prove this conjecture for every family.
+
+For every even Schwartz function \(\phi\) whose Fourier transform has arbitrary compact support (no universal small-support restriction), require
 \[
 \boxed{
 \lim_{X\to\infty}\frac1{W_X}
 \sum_{\pi\in\mathcal F_X}w_\pi D(\pi,\phi)
-=\int_{\mathbb R}\phi(x)W_{G(\mathfrak F)}(x)\,dx.
+=
+\langle W_{G(\mathfrak F)},\phi\rangle.
 }
 \]
-\(W_G\) は該当するコンパクト古典群の scaling-limit one-level density（中心零点の parity 質量を含む）を表す分布である。
+Here \(W_G\) is the scaling-limit one-level density for the relevant compact classical group, interpreted as a distribution paired with \(\phi\), including any central-zero parity mass.
 
 ## 3. 階層
 
