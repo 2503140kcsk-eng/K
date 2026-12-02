@@ -20,7 +20,7 @@
 
 1. **Montgomery**, *The pair correlation of zeros of the zeta function* (1973). Classical pair-correlation theorem under the Riemann hypothesis in a restricted Fourier-support range.
 2. **Rudnick–Sarnak**, *Zeros of principal L-functions and random matrix theory*, Duke Mathematical Journal 81 (1996). Higher n-level correlations for principal automorphic L-functions in a restricted test-function range: https://www.math.tau.ac.il/~rudnick/papers/nlevelDuke.pdf
-3. **Jiang**, *On Hypothesis H of Rudnick and Sarnak*, arXiv:2507.20653, first posted 2025-07-28. The author claims Hypothesis H in full generality for GL(n) over number fields and derives unconditional smoothed m-level correlation results for restricted test functions, including the rational-field support condition \(\sum_j|\xi_j|<2/n\). Preprint: https://arxiv.org/abs/2507.20653
+3. **Yujiao Jiang**, *On Hypothesis H of Rudnick and Sarnak*, arXiv:2507.20653, first posted 2025-07-28. The preprint claims Hypothesis H in full generality for GL(n) over number fields. Its Theorem 6.1 removes the former Hypothesis-H condition from the smoothed Rudnick–Sarnak m-level correlation formula in the stated restricted Fourier-support range; for Q the condition is \\(\\sum_j|\\xi_j|<2/n\\). Theorem 6.2 for the unsmoothed correlation of real ordinates still assumes GRH. Preprint: https://arxiv.org/abs/2507.20653
    - Evidence label: PREPRINT.
    - Does not prove generalized Ramanujan in full.
    - Does not prove S1 as defined here, which asks for full vague convergence to the sine-kernel point process.
