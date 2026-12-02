@@ -316,17 +316,28 @@ theorem criticalLinePoint_star (z : ℂ) :
     star (criticalLinePoint z) = criticalLinePoint (-star z) := by
   simp [criticalLinePoint]
 
+/-- The critical-line parametrization is analytic at every point. -/
+theorem criticalLinePoint_analytic (z : ℂ) :
+    AnalyticAt ℂ criticalLinePoint z := by
+  change AnalyticAt ℂ (fun w : ℂ => (1 / 2 : ℂ) + Complex.I * w) z
+  fun_prop
+
+/-- The derivative of the critical-line parametrization is the nonzero
+constant i. -/
+theorem criticalLinePoint_deriv (z : ℂ) :
+    deriv criticalLinePoint z = Complex.I := by
+  change deriv (fun w : ℂ => (1 / 2 : ℂ) + Complex.I * w) z = Complex.I
+  rw [deriv_const_add]
+  exact deriv_const_mul_id Complex.I
+
 /-- The critical-line coordinate is an analytic local parameter with
 nonzero derivative, so it preserves analytic vanishing order. -/
 theorem analyticOrderAt_criticalLinePoint (F : ℂ → ℂ) (z : ℂ) :
     analyticOrderAt (F ∘ criticalLinePoint) z =
       analyticOrderAt F (criticalLinePoint z) := by
-  apply analyticOrderAt_comp_of_deriv_ne_zero
-  · fun_prop
-  · have hderiv : deriv criticalLinePoint z = Complex.I := by
-      simp [criticalLinePoint]
-    rw [hderiv]
-    norm_num
+  apply analyticOrderAt_comp_of_deriv_ne_zero (criticalLinePoint_analytic z)
+  rw [criticalLinePoint_deriv]
+  norm_num
 
 /-- The functional-equation multiplicity reflection stated directly in the
 unfolded D5 zero-ordinate coordinate z ↦ 1/2 + i z. -/
@@ -348,8 +359,13 @@ theorem centeredAnalyticOrderAt_functional_eq
     _ = analyticOrderAt G (1 - criticalLinePoint z) :=
       analyticOrderAt_functional_eq F G A (criticalLinePoint z)
         hA hG' hA0 hFE
-    _ = analyticOrderAt (G ∘ criticalLinePoint) (-z) :=
-      (analyticOrderAt_criticalLinePoint G (-z)).symm
+    _ = analyticOrderAt (G ∘ criticalLinePoint) (-z) := by
+      calc
+        analyticOrderAt G (1 - criticalLinePoint z) =
+            analyticOrderAt G (criticalLinePoint (-z)) := by
+          rw [criticalLinePoint_neg]
+        _ = analyticOrderAt (G ∘ criticalLinePoint) (-z) :=
+          (analyticOrderAt_criticalLinePoint G (-z)).symm
 
 /-- The conjugation multiplicity law in D5's zero-ordinate coordinate.
 It states equality of multiplicities at z for the dual function and at
@@ -374,10 +390,8 @@ theorem centeredAnalyticOrderAt_conjugation_finite
     fun_prop
   have hH : AnalyticAt ℂ H (star z) := by
     exact hFline.comp hneg
-  have hGline : AnalyticAt ℂ Gline z := by
-    have hq : AnalyticAt ℂ criticalLinePoint z := by
-      fun_prop
-    exact hG.comp hq
+  have hGline : AnalyticAt ℂ Gline z :=
+    hG.comp (criticalLinePoint_analytic z)
   have hGlineFinite : analyticOrderAt Gline z ≠ ⊤ := by
     change analyticOrderAt (G ∘ criticalLinePoint) z ≠ ⊤
     rw [analyticOrderAt_criticalLinePoint]
