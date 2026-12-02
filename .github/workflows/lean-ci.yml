@@ -24,6 +24,9 @@ jobs:
           test: false
           lint: false
 
+      - name: Explicitly build Ω-RH library
+        run: lake build OmegaRH
+
       - name: Audit unfinished proof tokens
         run: bash scripts/audit-sorries.sh
 
