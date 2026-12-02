@@ -94,13 +94,13 @@
 - [x] D5 の零点集合対称性を抽象関数等式・共役関係から導出し、一般の非零解析因子に対する消滅次数保存を形式化。
 - [x] 共役側の消滅次数も、反復導関数の共役関係から有限次数・解析性の仮定下で保存されることを形式化（`analyticOrderAt_conjugation_finite`）。
 - [x] D5 の座標写像 `s(z)=1/2+i z` が消滅次数を保つことを示し、縦座標での関数等式 `z ↦ -z` と共役・双対 `z ↦ -star z` の重複度保存定理を形式化。
-- [x] 上記の縦座標版6定理を `AxiomAudit.lean` に追加し、`#print axioms` の対象に含める（最新コミットのCI監査確認は進行中）。
+- [x] 上記の縦座標版6定理を `AxiomAudit.lean` に追加し、`#print axioms` の対象に含める。run `46916288332` で全CI工程成功を確認。新規定理の依存公理は `[propext, Classical.choice, Quot.sound]` のみ。
 - [x] D4 の導手・root number 因子を指数表示した場合の非零性、零点反射、消滅次数保存を形式化。
 - [ ] GL1 の完備 L 関数を具体化。
 - [ ] 明示仮定付き P2/P3 を形式化。
 - [ ] I/S1/S2/S3 の theorem blueprint を作成。
 - [x] Lean CI と `sorry` / `admit` ソース監査を導入。
 - [x] D2/D5 の基礎・零点・重複度定理に `#print axioms` を実行する監査ターゲットを追加。監査済み定理の依存公理は `[propext, Classical.choice, Quot.sound]` のみ。
-- [x] Mathlib manifest 追加後の GitHub Actions CI を実行し、Lean build・明示的ライブラリ build・sorry/admit 監査・axiom report の全工程成功を確認。
+- [x] Mathlib manifest 追加後、およびD5縦座標補題の追加後の GitHub Actions CI を実行し、Lean build・明示的ライブラリ build・sorry/admit 監査・axiom report の全工程成功を確認。
 
 **Lean で形式証明したのは D2 の正規化代数、および抽象関数に対する D4/D5 の零点反射・共役対称性・重複度保存である。D5 の縦座標 `s(z)=1/2+i z` へ引き戻した重複度保存も定理化した。共役側は解析性と有限消滅次数、関数等式側は非零解析因子などの仮定付きである。実際の保型表現・保型 L 関数への接続、各仮定の一様な証明、零点帯の非消滅、および R/L/T/I/S は未形式化・未証明。**
