@@ -14,7 +14,7 @@
 ## 2. Selberg class
 
 1. **Kaczorowski–Perelli**, *On the structure of the Selberg class, VII: 1<d<2*, Annals of Mathematics 173 (2011). The paper excludes degrees strictly between 1 and 2 in the relevant extended Selberg class setting: https://annals.math.princeton.edu/2011/173-3/p04
-2. **Perelli**, *Converse theorems: from the Riemann zeta function to the Selberg class* (2016 preprint). Context for converse theorems and the axiomatic classification problem: https://arxiv.org/abs/1605.02354.
+2. **Alberto Perelli**, *Converse theorems: from the Riemann zeta function to the Selberg class*, arXiv:1605.02354 (2016); published in *Bollettino dell'Unione Matematica Italiana* 10 (2017), 29–53, DOI: https://doi.org/10.1007/s40574-016-0085-x. Context for converse theorems and the axiomatic classification problem.
 
 ## 3. GUE and high-zero statistics
 
