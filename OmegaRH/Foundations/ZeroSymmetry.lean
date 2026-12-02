@@ -187,4 +187,55 @@ theorem analyticOrderAt_functional_eq
       rw [hAorder, zero_add]
       exact analyticOrderAt_comp_of_deriv_ne_zero hr hderiv
 
+
+/-- The conductor-root-number factor in a completed functional equation,
+with the power of the positive arithmetic conductor written using the
+complex exponential and principal logarithm. -/
+noncomputable def standardCompletedFactor
+    (N : ℕ) (ε : ℂ) (s : ℂ) : ℂ :=
+  ε * Complex.exp ((1 / 2 - s) * Complex.log (N : ℂ))
+
+/-- The standard completed functional-equation factor is nonzero whenever
+the root number is nonzero. The positivity condition on N records that N
+is an arithmetic conductor; nonvanishing of the exponential itself is unconditional. -/
+theorem standardCompletedFactor_ne_zero
+    (N : ℕ) (hN : 0 < N) (ε : ℂ) (hε : ε ≠ 0) (s : ℂ) :
+    standardCompletedFactor N ε s ≠ 0 := by
+  unfold standardCompletedFactor
+  exact mul_ne_zero hε (Complex.exp_ne_zero _)
+
+/-- The standard completed functional-equation factor is analytic at every
+complex point. -/
+theorem standardCompletedFactor_analytic
+    (N : ℕ) (ε : ℂ) (s : ℂ) :
+    AnalyticAt ℂ (standardCompletedFactor N ε) s := by
+  unfold standardCompletedFactor
+  fun_prop
+
+/-- For the conductor-root-number factor, the functional equation reflects
+the zero ordinate by z ↦ -z. -/
+theorem standardCompleted_zero_reflection
+    (F G : ℂ → ℂ) (N : ℕ) (hN : 0 < N)
+    (ε : ℂ) (hε : ε ≠ 0)
+    (hFE : ∀ s, F s = standardCompletedFactor N ε s * G (1 - s))
+    (z : ℂ) :
+    F (criticalLinePoint z) = 0 ↔
+      G (criticalLinePoint (-z)) = 0 := by
+  exact zero_at_iff_neg_zero_of_factor F G
+    (standardCompletedFactor N ε)
+    (standardCompletedFactor_ne_zero N hN ε hε) hFE z
+
+/-- The conductor-root-number factor also preserves analytic zero multiplicity
+under the functional-equation reflection. -/
+theorem standardCompleted_analyticOrder_reflection
+    (F G : ℂ → ℂ) (N : ℕ) (hN : 0 < N)
+    (ε : ℂ) (hε : ε ≠ 0) (s : ℂ)
+    (hG : AnalyticAt ℂ G (1 - s))
+    (hFE : ∀ z, F z = standardCompletedFactor N ε z * G (1 - z)) :
+    analyticOrderAt F s = analyticOrderAt G (1 - s) := by
+  exact analyticOrderAt_functional_eq F G
+    (standardCompletedFactor N ε) s
+    (standardCompletedFactor_analytic N ε s) hG
+    (standardCompletedFactor_ne_zero N hN ε hε s) hFE
+
 end OmegaRH
