@@ -84,5 +84,5 @@
 
 - [x] Add `#print axioms` for the new zero-symmetry and multiplicity lemmas.
 - [x] Verify no `sorry` or `admit` tokens remain in any Lean source on the latest code commit; the CI source audit passed.
-- [ ] Run the full GitHub Actions workflow including the expanded z-coordinate axiom audit and verify every step is successful.
+- [x] Run the full GitHub Actions workflow including the expanded z-coordinate axiom audit and verify every step is successful (run `46916288332`, commit `0009e9f`).
 - [x] Record precisely which D5 parts are proved and the remaining instantiation gap.
