@@ -90,13 +90,13 @@ Required gates for formal proof additions:
 - [x] Add the Ω-RH definition draft with normalization and quantifier corrections.
 - [x] Inventory the retrievable public starred repositories and assign research roles.
 - [x] Pin Lean 4.36.0 and Mathlib v4.36.0 (commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) and add a `lake-manifest.json` locking Mathlib's transitive dependencies.
-- [x] Formalize the D2 central-exponent cancellation/uniqueness and the algebraic inverse vertical-shift identity.
+- [x] Formalize D2 central-exponent cancellation/uniqueness, triviality of the positive-real central character, and the algebraic inverse vertical-shift identity.
 - [ ] Formalize D5 zero-set symmetry as an abstract theorem parameterized by the completed functional equation and conjugation relation.
 - [ ] Instantiate the completed GL1 L-functions.
 - [ ] Formalize P2 and P3 with explicit hypotheses.
 - [ ] Create statement blueprints for I, S1, S2 and S3.
 - [x] Add Lean CI and source audit for `sorry` / `admit`.
-- [x] Add an axiom-report target using `#print axioms`.
-- [ ] Re-run CI after adding the manifest and inspect actual build and axiom logs.
+- [x] Add an axiom-report target using `#print axioms` for all four lemmas; each reports only `[propext, Classical.choice, Quot.sound]`.
+- [x] Run GitHub Actions after adding the manifest; Lean build, explicit library build, sorry/admit scan, and axiom report all succeeded.
 
-**Status disclaimer:** The Lean sources prove only the elementary exponent cancellation/uniqueness and inverse-shift algebra in D2. They do not formalize automorphic representations, completed L-functions, zero theorems, or any of R/L/T/I/S. CI has been added but its first run remains to be verified.
+**Status disclaimer:** The Lean sources prove only D2's elementary exponent cancellation/uniqueness, positive-real character trivialization, and inverse-shift algebra. GitHub Actions successfully checked the library build, unfinished-proof scan, and axiom report. Automorphic representations, completed L-functions, zero theorems, and every pillar R/L/T/I/S remain unformalized and unproved.
