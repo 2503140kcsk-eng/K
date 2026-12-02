@@ -238,4 +238,73 @@ theorem standardCompleted_analyticOrder_reflection
     (standardCompletedFactor_analytic N ε s) hG
     (standardCompletedFactor_ne_zero N hN ε hε s) hFE
 
+
+/-- Iterated derivatives commute with complex conjugation on both the input
+and output: the conjugate-reflected function is holomorphic. This follows
+from Mathlib's deriv_conj_conj theorem. -/
+theorem iteratedDeriv_conj_conj (F : ℂ → ℂ) :
+    ∀ n : ℕ,
+      iteratedDeriv n (fun z => star (F (star z))) =
+        fun z => star (iteratedDeriv n F (star z)) := by
+  intro n
+  induction n with
+  | zero =>
+      funext z
+      simp
+  | succ n ih =>
+      rw [iteratedDeriv_succ, iteratedDeriv_succ, ih]
+      simpa using (deriv_conj_conj (f := F))
+
+/-- Under the unitary conjugation identity, all iterated derivatives of the
+dual function are the conjugates of those of the original function. -/
+theorem iteratedDeriv_conjugate_relation
+    (F G : ℂ → ℂ) (n : ℕ) (z : ℂ)
+    (hConj : ∀ s, G s = star (F (star s))) :
+    iteratedDeriv n G z = star (iteratedDeriv n F (star z)) := by
+  have hfun : G = fun w => star (F (star w)) := by
+    funext w
+    exact hConj w
+  rw [hfun]
+  exact congrFun (iteratedDeriv_conj_conj F n) z
+
+/-- Complex conjugation preserves finite analytic zero multiplicity.
+The finite-order hypothesis excludes a function that vanishes identically
+on a neighbourhood; for nonzero completed L-functions this is the relevant
+case at their isolated zeros. -/
+theorem analyticOrderAt_conjugation_finite
+    (F G : ℂ → ℂ) (z : ℂ)
+    (hF : AnalyticAt ℂ F (star z))
+    (hG : AnalyticAt ℂ G z)
+    (hGfinite : analyticOrderAt G z ≠ ⊤)
+    (hConj : ∀ s, G s = star (F (star s))) :
+    analyticOrderAt G z = analyticOrderAt F (star z) := by
+  let n : ℕ := analyticOrderNatAt G z
+  have hn : analyticOrderAt G z = (n : ℕ∞) := by
+    exact (Nat.cast_analyticOrderNatAt hGfinite).symm
+  have hcharG :
+      (∀ k < n, iteratedDeriv k G z = 0) ∧ iteratedDeriv n G z ≠ 0 := by
+    exact (analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero hG).1 (by
+      simpa [n] using hn)
+  have hcharF :
+      (∀ k < n, iteratedDeriv k F (star z) = 0) ∧
+        iteratedDeriv n F (star z) ≠ 0 := by
+    constructor
+    · intro k hk
+      have hzero := hcharG.1 k hk
+      have hrel := iteratedDeriv_conjugate_relation F G k z hConj
+      apply star_injective
+      simpa [hrel] using hzero
+    · intro hzero
+      have hrel := iteratedDeriv_conjugate_relation F G n z hConj
+      apply hcharG.2
+      rw [hrel, hzero]
+      simp
+  have horderF :
+      analyticOrderAt F (star z) = (n : ℕ∞) :=
+    (analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero hF).2 hcharF
+  calc
+    analyticOrderAt G z = (n : ℕ∞) := hn
+    _ = analyticOrderAt F (star z) := horderF.symm
+
+
 end OmegaRH
