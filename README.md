@@ -4,11 +4,12 @@
 
 このリポジトリは Ω-RH の**定義・研究体制・形式化計画・文献証拠台帳**を集約する正本です。未解決予想を証明済みと主張しません。
 
-## 文書
+## 正式仕様・研究文書
 
-- [Ω-RH 厳密仕様（日本語）](docs/OMEGA_RH_SPEC_JA.md)
-- [Ω-RH specification (English)](docs/OMEGA_RH_SPEC.md)
-- [Star 済みリポジトリ・プラグイン分担表](docs/RESEARCH_AND_TOOL_ROLES.md)
+- [Ω-RH 厳密仕様 v1.0.1（日本語・改訂版）](docs/OMEGA_RH_SPEC_JA.md)
+- [Ω-RH 厳密仕様（初期草案）](docs/OMEGA_RH_SPEC.md)
+- [Star 済みリポジトリ・プラグイン分担表（日本語）](docs/RESEARCH_AND_TOOL_ROLES_JA.md)
+- [Research and tool role matrix (English)](docs/RESEARCH_AND_TOOL_ROLES.md)
 - [Lean/Rocq 形式化・ProofAudit ロードマップ](docs/FORMALIZATION_ROADMAP.md)
 - [文献・証拠区分レジストリ](docs/REFERENCES.md)
 
@@ -26,9 +27,8 @@
 
 ## 状態
 
-- 定義文書と研究分担表を作成済み。
-- 形式化ロードマップを作成済み。
+- Ω-RH の定義・研究分担・文献台帳・形式化ロードマップを作成済み。
 - Lean package、Mathlib pin、CI、形式証明は未着手。
 - Ω-RH のいずれの柱も本リポジトリで証明済みではありません。
 
-作業は feat/omega-rh-spec-v1 ブランチ上で進めています。レビュー後に main へ取り込む前提のドラフトです。
+作業は feat/omega-rh-spec-v1 ブランチ上で進めています。現在はレビュー用のドラフトであり、main には未統合です。
