@@ -92,12 +92,13 @@ Required gates for formal proof additions:
 - [x] Pin Lean 4.36.0 and Mathlib v4.36.0 (commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) and add a `lake-manifest.json` locking Mathlib's transitive dependencies.
 - [x] Formalize D2 central-exponent cancellation/uniqueness, triviality of the positive-real central character, and the algebraic inverse vertical-shift identity.
 - [x] Formalize D5 abstract zero-set symmetry from the functional equation and conjugation law, including multiplicity preservation for a general nonvanishing analytic factor.
+- [x] Prove conjugation-side finite multiplicity preservation from the iterated-derivative conjugation identity, with analyticity and finite-order hypotheses explicit.
 - [x] Specialize the reflection and multiplicity lemmas to the conductor/root-number factor written with the complex exponential.
 - [ ] Instantiate the completed GL1 L-functions.
 - [ ] Formalize P2 and P3 with explicit hypotheses.
 - [ ] Create statement blueprints for I, S1, S2 and S3.
 - [x] Add Lean CI and source audit for `sorry` / `admit`.
-- [x] Add an axiom-report target using `#print axioms` for all four lemmas; each reports only `[propext, Classical.choice, Quot.sound]`.
+- [x] Add an axiom-report target using `#print axioms` for the D2/D5 foundation, zero-set, and multiplicity lemmas; audited statements report only `[propext, Classical.choice, Quot.sound]`.
 - [x] Run GitHub Actions after adding the manifest; Lean build, explicit library build, sorry/admit scan, and axiom report all succeeded.
 
-**Status disclaimer:** The Lean sources now prove D2's elementary exponent cancellation/uniqueness, positive-real character trivialization, and inverse-shift algebra, plus abstract D4/D5 zero reflection, conjugation symmetry, and analytic multiplicity preservation from stated functional-equation hypotheses. A conductor/root-number factor is represented by a complex exponential and shown nonzero/analytic. GitHub Actions successfully checked the library build, unfinished-proof scan, and axiom report. Actual automorphic representations and completed automorphic L-functions are not yet instantiated; the full zero strip, and every pillar R/L/T/I/S, remain unproved.
+**Status disclaimer:** The Lean sources prove D2's normalization algebra and abstract D4/D5 zero reflection, set-level conjugation symmetry, and multiplicity preservation under the stated functional-equation and conjugation hypotheses. For conjugation, the theorem explicitly assumes analyticity and finite vanishing order at the paired points. The conductor/root-number factor is represented by a complex exponential and shown nonzero/analytic. These are conditional foundations: actual automorphic representations and completed automorphic L-functions are not yet instantiated, and the hypotheses have not been verified for the full automorphic universe. The full zero strip and every pillar R/L/T/I/S remain unproved.
