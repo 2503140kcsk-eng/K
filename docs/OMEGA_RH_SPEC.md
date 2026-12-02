@@ -183,13 +183,13 @@ Z^+(\pi),&\pi\simeq\widetilde\pi.
 \sum_{\gamma\in Z(\pi)}
 \delta_{\rho_\pi(\Theta)(\gamma-U_\Theta)}
 \]
-を定義する（\(R\) の下で \(\mathbb R\) 上の局所有限点測度）。また
+を定義する（\(R\) の下で \(\mathbb R\) 上の局所有限点測度）。For low-lying family statistics, use a common family scale \(X>1\) and define
 \[
-D(\pi,\phi):=\sum_{\gamma\in Z(\pi)}
-\phi\!\left(\frac{\gamma\log\mathfrak c(\pi,0)}{2\pi}\right)
+D_X(\pi,\phi):=
+\sum_{\gamma\in Z(\pi)}
+\phi\!\left(\frac{\gamma\log X}{2\pi}\right).
 \]
-とする。ここで \(\phi\) は偶 Schwartz 関数で、その Fourier 変換はコンパクト台を持つ。
-
+In S3, only representations in the dyadic analytic-conductor shell \(X\le C(\pi)<2X\) are averaged, so all members use the common \(\log X\) normalization. This avoids the degenerate \(\log C(\pi)=0\) case at conductor one.
 ## 2. Ω-RH の五つの柱
 
 ### (R) リーマン性
@@ -242,13 +242,17 @@ K(x,y)=\frac{\sin\pi(x-y)}{\pi(x-y)}
 \]
 各成分はそれぞれ自身の \(\rho_{\pi_i}(\Theta)\) で規格化する。独立な高さを別々に取って独立性を人為的に作ることは認めない。有限高さで mixed correlation が存在しないとは主張せず、全ての正規化された cross-connected contribution が極限で消えることを要求する。
 
-**(S3) Katz–Sarnak / SST family density.** An admissible family datum \(\mathfrak F\) consists of a fixed degree \(n\), a subfamily \(\mathcal F\subseteq\mathcal A_n^0\), analytic conductor \(C(\pi)=\mathfrak c(\pi,0)\), finite cutoffs \(\mathcal F_X=\{\pi\in\mathcal F:C(\pi)\le X\}\), nonnegative weights \(w_\pi\), and a stable classical symmetry type \(G(\mathfrak F)\). Admissibility requires \(\#\mathcal F_X<\infty\), \(W_X=\sum_{\pi\in\mathcal F_X}w_\pi\to\infty\), together with the natural local-equidistribution, local-condition and root-number/parity-subfamily conditions specified by the family. Varying-degree collections are decomposed into fixed-degree subfamilies. Sarnak–Shin–Templier provide a working framework for natural families and symmetry type; they do not prove this conjecture for every family.
+**(S3) Katz–Sarnak / SST family density.** An admissible family datum \(\mathfrak F\) consists of a fixed degree \(n\), a subfamily \(\mathcal F\subseteq\mathcal A_n^0\), analytic conductor \(C(\pi)=\mathfrak c(\pi,0)\), dyadic shells
+\[
+\mathcal F_X=\{\pi\in\mathcal F:X\le C(\pi)<2X\}\qquad(X\to\infty),
+\]
+nonnegative weights \(w_\pi\), and a stable classical symmetry type \(G(\mathfrak F)\). Admissibility requires \(\#\mathcal F_X<\infty\), \(W_X=\sum_{\pi\in\mathcal F_X}w_\pi\to\infty\), together with the natural local-equidistribution, local-condition and root-number/parity-subfamily conditions specified by the family. Varying-degree collections are decomposed into fixed-degree subfamilies. Sarnak–Shin–Templier provide a working framework for natural families and symmetry type; they do not prove this conjecture for every family.
 
 For every even Schwartz function \(\phi\) whose Fourier transform has arbitrary compact support (no universal small-support restriction), require
 \[
 \boxed{
 \lim_{X\to\infty}\frac1{W_X}
-\sum_{\pi\in\mathcal F_X}w_\pi D(\pi,\phi)
+\sum_{\pi\in\mathcal F_X}w_\pi D_X(\pi,\phi)
 =
 \langle W_{G(\mathfrak F)},\phi\rangle.
 }
