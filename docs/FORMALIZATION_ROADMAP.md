@@ -89,7 +89,7 @@ Required gates for formal proof additions:
 - [x] Inspect the initial K repository and default branch.
 - [x] Add the Ω-RH definition draft with normalization and quantifier corrections.
 - [x] Inventory the retrievable public starred repositories and assign research roles.
-- [x] Pin Lean 4.36.0 and Mathlib v4.36.0 (commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`).
+- [x] Pin Lean 4.36.0 and Mathlib v4.36.0 (commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) and add a `lake-manifest.json` locking Mathlib's transitive dependencies.
 - [x] Formalize the D2 central-exponent cancellation/uniqueness and the algebraic inverse vertical-shift identity.
 - [ ] Formalize D5 zero-set symmetry as an abstract theorem parameterized by the completed functional equation and conjugation relation.
 - [ ] Instantiate the completed GL1 L-functions.
@@ -97,6 +97,6 @@ Required gates for formal proof additions:
 - [ ] Create statement blueprints for I, S1, S2 and S3.
 - [x] Add Lean CI and source audit for `sorry` / `admit`.
 - [x] Add an axiom-report target using `#print axioms`.
-- [ ] Run CI and inspect the actual build and axiom logs.
+- [ ] Re-run CI after adding the manifest and inspect actual build and axiom logs.
 
 **Status disclaimer:** The Lean sources prove only the elementary exponent cancellation/uniqueness and inverse-shift algebra in D2. They do not formalize automorphic representations, completed L-functions, zero theorems, or any of R/L/T/I/S. CI has been added but its first run remains to be verified.
