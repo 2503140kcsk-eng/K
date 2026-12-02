@@ -209,7 +209,7 @@ D(\pi,\phi)=
 
 ### (L) Langlands 完全性
 - **(L1) 弱 Langlands 関手性:** D7 が全 \(G,\pi,r\) で成立。
-- **(L2) 強 Artin:** 任意の既約有限像 Artin 表現 \(\rho\) に対して \(\pi(\rho)\in\mathcal A\) が存在し、算術導手と無限素点因子を含めた完備関数として \(\Lambda_0(s,\rho)=\Lambda_0(s,\pi(\rho))\)。
+- **(L2) 強 Artin:** 任意の既約有限像 Artin 表現 \(\rho\) に対して \(\pi(\rho)\in\mathcal A\) が存在し、全有限素点および無限素点の標準局所因子が一致する。同一の正規化の下で算術的導手と epsilon 因子も一致させる。従って完備関数の関数等式と零点多重集合が一致する。
 - **(L3) Selberg 完全性:**
   \[
   \boxed{
