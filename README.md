@@ -10,7 +10,8 @@
 - [Ω-RH 厳密仕様（初期草案）](docs/OMEGA_RH_SPEC.md)
 - [Star 済みリポジトリ・プラグイン分担表（日本語）](docs/RESEARCH_AND_TOOL_ROLES_JA.md)
 - [Research and tool role matrix (English)](docs/RESEARCH_AND_TOOL_ROLES.md)
-- [Lean/Rocq 形式化・ProofAudit ロードマップ](docs/FORMALIZATION_ROADMAP.md)
+- [形式化・ProofAudit ロードマップ（日本語）](docs/FORMALIZATION_ROADMAP_JA.md)
+- [Formalization and proof-audit roadmap (English)](docs/FORMALIZATION_ROADMAP.md)
 - [文献・証拠区分レジストリ](docs/REFERENCES.md)
 
 ## 階層
