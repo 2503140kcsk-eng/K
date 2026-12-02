@@ -27,7 +27,7 @@ theorem normalizingTwist_cancels
   have hnR : (n : ℝ) ≠ 0 := by
     exact_mod_cast (Nat.ne_of_gt hn)
   field_simp [hnR]
-  <;> ring
+  ring
 
 /-- There is no other real norm-twist parameter with this cancellation property. -/
 theorem normalizingTwist_unique
@@ -43,7 +43,6 @@ theorem normalizingTwist_unique
   calc
     t = ((n : ℝ) * t) / (n : ℝ) := by
       field_simp [hnR]
-      <;> ring
     _ = (-τ) / (n : ℝ) := by rw [hmul]
 
 /-- A vertical shift of a completed function, using the convention
@@ -58,5 +57,21 @@ theorem completedShift_unshift
   change Λ ((s - (t : ℂ) * Complex.I) + (t : ℂ) * Complex.I) = Λ s
   congr 1
   ring
+
+
+/-- The positive-real central character after a norm twist, written using
+\(x^{i\sigma}=\exp(i\sigma\log x)\). -/
+noncomputable def positiveRealCentralCharacter
+    (n : ℕ) (τ t x : ℝ) : ℂ :=
+  Complex.exp
+    ((↑(centralExponent n τ t * Real.log x) : ℂ) * Complex.I)
+
+/-- The normalizing twist makes the central character trivial on positive reals. -/
+theorem normalizingTwist_character_trivial
+    (n : ℕ) (hn : 0 < n) (τ x : ℝ) :
+    positiveRealCentralCharacter n τ (normalizingTwist n τ) x = 1 := by
+  unfold positiveRealCentralCharacter
+  rw [normalizingTwist_cancels n hn τ]
+  simp
 
 end OmegaRH
