@@ -1,6 +1,6 @@
 # Ω-RH — Universal Zero Rigidity Conjecture
 
-**状態:** 研究用の定義草案 v1.0  
+**Status:** Research specification draft v1.0.2  
 **基礎体:** \(\mathbb Q\)  
 **標語:** *All zeros lie on one line; beyond the relations forced by functional equations and the package structure, their ordinates are maximally generic.*
 
@@ -168,7 +168,7 @@ Z^+(\pi),&\pi\simeq\widetilde\pi.
 \]
 強制される中心零点 \(\gamma=0\) は除外する。多重度の情報を捨てないため、各零点 occurrence を識別した可算集合 \(\Omega_{\mathrm{ord}}\) を用いる。
 
-### D9. 高さ・密度・1準位統計
+### D9. Height, density, and one-level statistics
 
 解析的導手を高さ \(t\) で \(\mathfrak c(\pi,t)\) と書き、
 \[
