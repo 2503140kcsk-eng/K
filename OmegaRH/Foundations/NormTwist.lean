@@ -43,6 +43,7 @@ theorem normalizingTwist_unique
   calc
     t = ((n : ℝ) * t) / (n : ℝ) := by
       field_simp [hnR]
+      <;> ring
     _ = (-τ) / (n : ℝ) := by rw [hmul]
 
 /-- A vertical shift of a completed function, using the convention
