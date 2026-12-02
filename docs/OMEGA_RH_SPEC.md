@@ -111,7 +111,7 @@ Z(\widetilde\pi)=-\overline{Z(\pi)}
 \]
 これは全 cuspidal standard \(L\)-function に対する大リーマン予想であり、\(\mathrm{GL}_1\) の自明指標を取れば通常の RH を含む。
 
-**Formalization status (Lean 4.36.0 / Mathlib v4.36.0, 2026-12-02):** The abstract functional-equation reflection preserves analytic vanishing order under a nonvanishing analytic factor. The conjugation law \(G(s)=\overline{F(\overline{s})}\) also preserves finite vanishing order, assuming analyticity at the paired points and finite order on the G-side. These are conditional theorems for abstract functions. Instantiating them for every automorphic L-function, proving the full zero strip, and proving R remain open.
+**Formalization status (Lean 4.36.0 / Mathlib v4.36.0, 2026-12-03):** The ordinate map `s(z)=1/2+i z` is proved to preserve analytic vanishing order. Thus the abstract functional equation `F(s)=A(s)G(1-s)`, with `A` analytic and nonzero at the point, gives equality of multiplicities at `z` and `-z` directly in D5 coordinates. The conjugation/duality law `G(s)=star(F(star s))` gives finite multiplicity equality at `z` and `-star z`, under local analyticity at the paired points and finite vanishing order on the G-side. These are conditional abstract-function lemmas; instantiation for all automorphic L-functions, the zero strip, and R remain unproved.
 
 ### D6. Selberg 類
 
