@@ -2,7 +2,7 @@
 
 > **For agentic workers:** Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox syntax for tracking.
 
-**Goal:** Formalize the zero-set transformations forced by the functional equation and conjugation compatibility in D5, and preserve analytic vanishing order under the functional-equation reflection.
+**Goal:** Formalize the zero-set transformations forced by the functional equation and conjugation compatibility in D5, and preserve analytic vanishing order under both transformations.
 
 **Architecture:** Encode the critical-line coordinate by (s(z)=1/2+iz). Treat the functional equation and the unitary conjugation law as explicit hypotheses on a pair of completed functions (F,G:mathbb C\to\mathbb C), then prove the induced maps on zero ordinates. Separately formalize vanishing-order preservation for the holomorphic affine reflection (s\mapsto1-s); do not claim the conjugation multiplicity theorem until its antiholomorphic power-series transport is proved.
 
@@ -38,12 +38,12 @@
 - Produces `centeredZeroSet : (ℂ → ℂ) → Set ℂ`
 - Produces pointwise equivalences for `s ↦ 1-s` and `s ↦ star s`
 
-- [ ] Write the statements and an intentionally failing proof for the identities
+- [x] Write the statements and an intentionally failing proof for the identities
   `1 - criticalLinePoint z = criticalLinePoint (-z)` and
   `star (criticalLinePoint (-star z)) = criticalLinePoint z`.
-- [ ] Run the Lean CI and verify that the new module fails for the expected incomplete proof, not a missing dependency.
-- [ ] Complete the algebraic identities and the pointwise functional-equation and conjugation zero equivalences.
-- [ ] Run `lake build OmegaRH`.
+- [x] Run the Lean CI and verify that the new module fails for the expected incomplete proof, not a missing dependency.
+- [x] Complete the algebraic identities and the pointwise functional-equation and conjugation zero equivalences.
+- [x] Run `lake build OmegaRH`.
 
 ### Task 2: Set-level D5 symmetry
 
@@ -57,7 +57,7 @@
   `centeredZeroSet G = (fun z => -star z) '' centeredZeroSet F` under the conjugation hypothesis;
   `z ∈ centeredZeroSet F ↔ star z ∈ centeredZeroSet F` under both hypotheses.
 
-- [ ] Add set-level theorems and verify the set-image directions with explicit witnesses.
+- [x] Add set-level theorems and verify the set-image directions with explicit witnesses.
 - [ ] Run `lake build OmegaRH`.
 
 ### Task 3: Functional-equation multiplicity preservation
@@ -69,9 +69,9 @@
 - Consumes `criticalLinePoint`, the functional-equation hypothesis, and Mathlib's `analyticOrderAt` API.
 - Produces a theorem equating `analyticOrderAt F (criticalLinePoint z)` and `analyticOrderAt G (criticalLinePoint (-z))` under `AnalyticAt` hypotheses and `epsilon ≠ 0`.
 
-- [ ] Verify the exact Mathlib v4.36.0 signatures for `analyticOrderAt_const_mul` and `AnalyticAt.analyticOrderAt_comp_of_deriv_ne_zero`.
-- [ ] Prove the affine-reflection order theorem using derivative `-1`.
-- [ ] Run `lake build OmegaRH` and inspect the theorem's axiom report.
+- [x] Verify the exact Mathlib v4.36.0 signatures for analytic vanishing-order multiplication and affine-composition APIs.
+- [x] Prove the affine-reflection order theorem using derivative `-1`.
+- [x] Run `lake build OmegaRH` and inspect the theorem's axiom report.
 
 **Explicit non-goal for this milestone:** The order-preserving conjugation theorem for (s\mapsto\overline{F(\overline{s})}) is not asserted. It requires an additional proof transporting holomorphic power series through conjugation. The set-level zero relation is formalized now; D5's complete multiplicity statement remains pending until that local analytic lemma is proved.
 
@@ -82,7 +82,7 @@
 - Modify: `docs/FORMALIZATION_ROADMAP_JA.md`
 - Modify: `README.md`
 
-- [ ] Add `#print axioms` for the new zero-symmetry and multiplicity lemmas.
-- [ ] Verify no `sorry` or `admit` tokens remain in any Lean source.
+- [x] Add `#print axioms` for the new zero-symmetry and multiplicity lemmas.
+- [ ] Verify no `sorry` or `admit` tokens remain in any Lean source on the latest commit.
 - [ ] Run the full GitHub Actions workflow and verify every step is successful.
-- [ ] Record precisely which D5 parts are proved and which multiplicity step remains open.
+- [x] Record precisely which D5 parts are proved and the remaining instantiation gap.
