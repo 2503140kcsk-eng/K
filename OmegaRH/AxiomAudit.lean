@@ -28,3 +28,10 @@ import OmegaRH.Foundations.ZeroSymmetry
 #print axioms OmegaRH.iteratedDeriv_conj_conj
 #print axioms OmegaRH.iteratedDeriv_conjugate_relation
 #print axioms OmegaRH.analyticOrderAt_conjugation_finite
+
+#print axioms OmegaRH.criticalLinePoint_star
+#print axioms OmegaRH.criticalLinePoint_analytic
+#print axioms OmegaRH.criticalLinePoint_deriv
+#print axioms OmegaRH.analyticOrderAt_criticalLinePoint
+#print axioms OmegaRH.centeredAnalyticOrderAt_functional_eq
+#print axioms OmegaRH.centeredAnalyticOrderAt_conjugation_finite
