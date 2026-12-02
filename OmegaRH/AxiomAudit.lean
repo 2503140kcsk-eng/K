@@ -20,3 +20,7 @@ import OmegaRH.Foundations.ZeroSymmetry
 #print axioms OmegaRH.centeredZeroSet_conjugation_invariant_of_factor
 #print axioms OmegaRH.centeredZeroSet_conjugation_invariant
 #print axioms OmegaRH.analyticOrderAt_functional_eq
+#print axioms OmegaRH.standardCompletedFactor_ne_zero
+#print axioms OmegaRH.standardCompletedFactor_analytic
+#print axioms OmegaRH.standardCompleted_zero_reflection
+#print axioms OmegaRH.standardCompleted_analyticOrder_reflection
