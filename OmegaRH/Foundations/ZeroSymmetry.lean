@@ -173,7 +173,7 @@ theorem analyticOrderAt_functional_eq
   have hcomp : AnalyticAt ℂ (G ∘ r) s := hG.comp hr
   have hderiv : deriv r s ≠ 0 := by
     dsimp [r]
-    simpa using (show (-1 : ℂ) ≠ 0 by norm_num)
+    simp
   have hF : F = A * (G ∘ r) := by
     funext z
     exact hFE z
@@ -199,7 +199,7 @@ noncomputable def standardCompletedFactor
 the root number is nonzero. The positivity condition on N records that N
 is an arithmetic conductor; nonvanishing of the exponential itself is unconditional. -/
 theorem standardCompletedFactor_ne_zero
-    (N : ℕ) (hN : 0 < N) (ε : ℂ) (hε : ε ≠ 0) (s : ℂ) :
+    (N : ℕ) (_hN : 0 < N) (ε : ℂ) (hε : ε ≠ 0) (s : ℂ) :
     standardCompletedFactor N ε s ≠ 0 := by
   unfold standardCompletedFactor
   exact mul_ne_zero hε (Complex.exp_ne_zero _)
