@@ -239,13 +239,15 @@ theorem standardCompleted_analyticOrder_reflection
     (standardCompletedFactor_ne_zero N hN ε hε s) hFE
 
 
+open scoped ComplexConjugate
+
 /-- Iterated derivatives commute with complex conjugation on both the input
-and output: the conjugate-reflected function is holomorphic. This follows
-from Mathlib's deriv_conj_conj theorem. -/
+and output. This follows from Mathlib's holomorphic conjugate-reflection
+derivative identity. -/
 theorem iteratedDeriv_conj_conj (F : ℂ → ℂ) :
     ∀ n : ℕ,
-      iteratedDeriv n (fun z => star (F (star z))) =
-        fun z => star (iteratedDeriv n F (star z)) := by
+      iteratedDeriv n (conj ∘ F ∘ conj) =
+        conj ∘ iteratedDeriv n F ∘ conj := by
   intro n
   induction n with
   | zero =>
@@ -253,7 +255,7 @@ theorem iteratedDeriv_conj_conj (F : ℂ → ℂ) :
       simp
   | succ n ih =>
       rw [iteratedDeriv_succ, iteratedDeriv_succ, ih]
-      simpa using (deriv_conj_conj (f := F))
+      exact deriv_conj_conj
 
 /-- Under the unitary conjugation identity, all iterated derivatives of the
 dual function are the conjugates of those of the original function. -/
@@ -261,11 +263,12 @@ theorem iteratedDeriv_conjugate_relation
     (F G : ℂ → ℂ) (n : ℕ) (z : ℂ)
     (hConj : ∀ s, G s = star (F (star s))) :
     iteratedDeriv n G z = star (iteratedDeriv n F (star z)) := by
-  have hfun : G = fun w => star (F (star w)) := by
+  have hfun : G = conj ∘ F ∘ conj := by
     funext w
-    exact hConj w
+    simpa [Complex.star_def] using hConj w
   rw [hfun]
-  exact congrFun (iteratedDeriv_conj_conj F n) z
+  have h := congrFun (iteratedDeriv_conj_conj F n) z
+  simpa [Complex.star_def] using h
 
 /-- Complex conjugation preserves finite analytic zero multiplicity.
 The finite-order hypothesis excludes a function that vanishes identically
