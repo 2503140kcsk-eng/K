@@ -31,7 +31,9 @@
 - Ω-RH の定義・研究分担・文献台帳・形式化ロードマップを作成済み。
 - Lean 4.36.0 / Mathlib v4.36.0 と依存 manifest を pin 済み。
 - D2 の指数打消し・一意性、正実数上の中心指標の自明化、垂直シフトの逆変換を Lean で形式化。
-- GitHub Actions に Lean build、unfinished-proof scan、`#print axioms` を追加。最新版の GitHub Actions CI で Lean build、明示 build、unfinished-proof scan、axiom report が成功。
+- D4/D5 の抽象関数等式から、零点反射・共役対称性・解析的消滅次数の保存を形式化。一般の非零解析因子および conductor/root-number 因子を扱う。
+- 共役側も、Mathlib の共役反射導関数公式と反復導関数によって、解析性と有限消滅次数の仮定下で重複度保存を形式化。
+- `AxiomAudit.lean` は D2/D5 の主要補題を `#print axioms` の監査対象に含める。
 - Ω-RH の R/L/T/I/S はいずれも証明済みではありません。
 
-作業は feat/omega-rh-spec-v1 ブランチ上で進めています。現在はレビュー用のドラフトであり、main には未統合です。
+形式化は抽象関数への条件付き補題であり、実際の保型表現・保型 L 関数のインスタンス化、各点での解析性・有限消滅次数、零点帯、R/L/T/I/S の証明は未完了です。作業は feat/omega-rh-spec-v1 ブランチ上のレビュー用ドラフトであり、main には未統合です。
