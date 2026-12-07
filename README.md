@@ -1,40 +1,44 @@
-# Ω-RH — 普遍零点剛性予想
+# Ξ-RH / Ω-RH — 普遍零点剛性から三位一体剛性へ
 
-> 零点はすべて一本の直線上にあり、関数等式と積構造が強制する関係を除けば、互いに最大限 generic である。
+> 零点・素点・モチーフが三位一体で剛い。零点は線上で最大限 generic、素数側は一様に等分布、モチーフは全て自動的で、しかも超越数論的にも独立。
 
-このリポジトリは Ω-RH の**定義・研究体制・形式化計画・文献証拠台帳**を集約する正本です。未解決予想を証明済みと主張しません。
+このリポジトリは Ω-RH の定義・Lean 形式化基盤を継承し、Ξ-RH の追加予想・厳密仕様・研究分担・参考文献台帳を管理する。未解決予想を証明済みと主張しない。
 
-## 正式仕様・研究文書
+## 仕様
 
-- [Ω-RH 厳密仕様 v1.0.2（日本語・改訂版）](docs/OMEGA_RH_SPEC_JA.md)
-- [Ω-RH 厳密仕様（初期草案）](docs/OMEGA_RH_SPEC.md)
-- [Star 済みリポジトリ・プラグイン分担表（日本語）](docs/RESEARCH_AND_TOOL_ROLES_JA.md)
-- [詳細版分担表（日本語）](docs/RESEARCH_AND_TOOL_ROLES.md)
-- [形式化・ProofAudit ロードマップ（日本語）](docs/FORMALIZATION_ROADMAP_JA.md)
-- [Formalization and proof-audit roadmap (English)](docs/FORMALIZATION_ROADMAP.md)
-- [文献・証拠区分レジストリ](docs/REFERENCES.md)
+- [Ξ-RH 厳密仕様 v1.0.0（日本語）](docs/XI_RH_SPEC_JA.md)
+- [Ξ-RH 形式化・検証ロードマップ](docs/XI_RH_FORMALIZATION_ROADMAP_JA.md)
+- [Ξ-RH 研究分担表・無料利用境界](docs/XI_RH_RESEARCH_AND_TOOL_ROLES_JA.md)
+- [Ξ-RH 文献・証拠台帳](docs/XI_RH_REFERENCES.md)
+- [Ω-RH 厳密仕様 v1.0.2（日本語）](docs/OMEGA_RH_SPEC_JA.md)
+- [Ω-RH 形式化・ProofAudit ロードマップ](docs/FORMALIZATION_ROADMAP_JA.md)
+- [Ω-RH 既存文献台帳](docs/REFERENCES.md)
 
-## 階層
+## Ξ-RH の階層
 
 \[
-\Omega_0=(R),\quad
-\Omega_1=\Omega_0\land(L),\quad
-\Omega_2=\Omega_1\land(T),\quad
-\Omega_3=\Omega_2\land(I),\quad
-\Omega_4=\Omega_3\land(S)=\Omega\text{-RH}.
+\Xi_0=\Omega\text{-RH},\quad
+\Xi_1=\Xi_0\land(M),\quad
+\Xi_2=\Xi_1\land(ST),\quad
+\Xi_3=\Xi_2\land(V),\quad
+\Xi_4=\Xi_3\land(B),\quad
+\Xi_5=\Xi_4\land(I^+),\quad
+\Xi_6=\Xi_5\land(SC)=:\Xi\text{-RH}.
 \]
+任意の構成枝は \(\Xi_H=\Xi_6\land(H)\)。
 
-難易度を下げるための柱の削除は行いません。定義上の符号・極・局所因子・量化範囲だけを厳密化します。
+## 研究状態の読み方
 
-## 状態
+- **PROVED:** 明記した仮定・対象で証明済み。
+- **CONDITIONAL:** 他の命題を仮定したときの帰結。
+- **CONJECTURE:** 未解決予想。
+- **HEURISTIC:** ランダム行列等の発見的予測。
+- **PREPRINT:** 未査読の研究稿。
+- **COMPUTED:** 有限精度・有限範囲の再現可能計算。
+- **FORMALIZED_ASSUMPTION:** 形式系に未証明仮定として入力した命題。
 
-- Ω-RH の定義・研究分担・文献台帳・形式化ロードマップを作成済み。
-- Lean 4.36.0 / Mathlib v4.36.0 と依存 manifest を pin 済み。
-- D2 の指数打消し・一意性、正実数上の中心指標の自明化、垂直シフトの逆変換を Lean で形式化。
-- D4/D5 の抽象関数等式から、零点反射・共役対称性・解析的消滅次数の保存を形式化。一般の非零解析因子および conductor/root-number 因子を扱う。
-- D5 の縦座標 `s(z)=1/2+i z` への引き戻しが解析的重複度を保つことを形式化し、関数等式による `z ↦ -z`、共役・双対による `z ↦ -star z` の重複度保存定理を追加。
-- 共役側の重複度保存は Mathlib の共役反射導関数公式と反復導関数に基づく。解析性と有限消滅次数などの仮定を定理の前提に明記。
-- `AxiomAudit.lean` は D2/D4/D5 の抽象版と縦座標版の主要補題を `#print axioms` の監査対象に含める。D5 の縦座標版を含む CI run `46916288332` は Lean build・明示的 library build・未完成証明監査・公理監査の全工程成功。監査対象の依存公理は標準基礎公理 `[propext, Classical.choice, Quot.sound]` のみ。
-- Ω-RH の R/L/T/I/S はいずれも証明済みではありません。
+Ξ-RH の M / ST / V / B / I⁺ / SC / H は研究目標であり、現時点で証明済みではない。Lean に定義・条件付き補題を追加しても、未解決予想そのものの証明とはならない。
 
-形式化は抽象関数への条件付き補題であり、実際の保型表現・保型 L 関数のインスタンス化、各点での解析性・有限消滅次数、零点帯、R/L/T/I/S の証明は未完了です。作業は feat/omega-rh-spec-v1 ブランチ上のレビュー用ドラフトであり、main には未統合です。
+## ブランチ運用
+
+Ξ-RH は Ω-RH の作業ブランチを親として別ブランチで管理する。Ω-RH の既存 Draft PR を勝手にマージせず、Ξ-RH の文書仕様も main へ直接混ぜない。各 PR で差分・CI・公理監査を個別に確認する。
