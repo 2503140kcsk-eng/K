@@ -51,7 +51,7 @@
 2. **J. B. Conrey – D. W. Farmer – M. R. Zirnbauer**, Ratios Conjecture に関する一連の論文 (2005–2008)。  
    **証拠:** RMT ratios framework。Ratios Conjecture による有限高さ・低次補正を導く道具であり、一般 L 関数についての証明ではない。
 3. **Moments of Products of Automorphic L-functions** (2013 manuscript). URL: http://home.olemiss.edu/~mbmilino/automorphic.pdf  
-   **証拠:** exposition / research manuscript。原始 automorphic L-function の \(2k\)-th moment conjecture と、既知の少数ケース・上界条件を説明。出版版・最終版の情報を利用前に確認する。
+   **証拠:** exposition / research manuscript。原始 automorphic L-function の \(2k\)-th moment conjecture を \(\int_0^T|L(1/2+it,\pi)|^{2k}dt\sim C(k,\pi)T(\log T)^{k^2}\) と記し、定数 \(C(k,\pi)\) が \(\pi\) に依存する一般形と少数の既知ケース・上界条件を説明する。この標準形と、本仕様が追加で要求する \(C(k,\pi)=n^{k^2}a_k(\pi)g(k)\) という具体的定数予想は区別する。出版版・最終版の情報を利用前に確認する。
 4. **Deep Thakur**, *Lower Bounds for Localised Moments of Automorphic L-functions*, arXiv:2609.32673v2 (2026-10-25). URL: https://arxiv.org/abs/2609.32673  
    **証拠:** PREPRINT。自己双対 GL2 / GL3 の二次 twist family 等に関する lower bounds。全ての固定 π の V4 漸近式を証明する結果とは異なる。
 
