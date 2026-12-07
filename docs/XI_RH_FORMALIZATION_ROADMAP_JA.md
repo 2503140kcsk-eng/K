@@ -77,7 +77,7 @@
 - log L の branch を解析的に定義してから CLT の確率変数を作る。
 - V3 は nonvanishing target、connected complement、dyadic lower density を仕様の型に含める。
 - a_k は bad-prime factors と収束仮定を分離し、g(k) の厳密値を有限 k でテストする。
-- V4 の n log T を解析的導手の規約と結び付け、係数に吸収した次数因子を二重計上しない。
+- V4 の \(n^{k^2}\) は標準形 \(C(k,\pi)(\log T)^{k^2}\) の定数を具体的に固定する追加予想として扱う。Euler 積で定義した \(a_k(\pi)\) と次数因子の整合を degree ごとに検証し、解析的導手の対数だけから自動的に導かれると仮定しない。
 - B1/B2 は予想であり、CFKRS / Ratios Conjecture の形式レシピだけで theorem にしない。
 - V5 / BBLM は heuristic 層に残す。
 
